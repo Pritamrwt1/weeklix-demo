@@ -16,6 +16,7 @@ weekly briefing: a verdict first, then the actions ranked by what they are worth
 "weeklix" chart style (see make_chart_template below).
 """
 import base64
+import hashlib
 import html
 import math
 import os
@@ -189,15 +190,24 @@ def file_version(source: str) -> float:
     return os.path.getmtime(source) if os.path.exists(source) else 0
 
 
+def code_version() -> str:
+    """A fingerprint of our own .py files. Passed to the cached functions below, so after a code
+    update (e.g. a new push to Streamlit Cloud) old cached results are never reused."""
+    digest = hashlib.md5()
+    for path in sorted(APP_DIR.glob("*.py")):
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
 @st.cache_data(ttl=600, show_spinner="Reading and cleaning the sales data...")
-def load(source: str, version: float):  # 'version' is only here so a changed file refreshes the cache
+def load(source: str, version: float, code: str):  # 'version' and 'code' only make changes refresh the cache
     clean = clean_data(read_data(source), verbose=False)
     results = analyze(clean)
     return clean, results
 
 
 @st.cache_data(show_spinner="Writing the summary...")
-def get_summary(results: dict):
+def get_summary(results: dict, code: str):
     return make_summary(results)
 
 
@@ -394,13 +404,13 @@ def heading(title: str, subtitle: str = "") -> None:
 st.session_state.setdefault("data_source", DEFAULT_SOURCE)
 try:
     source = resolve_source(st.session_state["data_source"])
-    clean, results = load(source, file_version(source))
+    clean, results = load(source, file_version(source), code_version())
     load_error = None
 except Exception as error:
     load_error = str(error)
 
 if load_error is None:
-    summary = get_summary(results)
+    summary = get_summary(results, code_version())
     plan = br.action_plan(results, summary)
     verdict = br.verdict(results, plan)
     business = b.business_name("")

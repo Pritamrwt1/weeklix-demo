@@ -41,17 +41,20 @@ def round_to_hundred(value: float) -> int:
 # ---------------------------------------------------------------------------
 
 def _subject(item: dict, r: dict) -> str:
-    """The product or customer an insight is about. The template sets it; for AI text we
-    look for a known name in the title."""
-    if item.get("about"):
+    """The product or customer an insight is about. The template (and usually Gemini) says so in
+    'about'; if that is missing or not a name we know, look for a known name in the text.
+    Products are searched before customers, because an insight about a product often also
+    mentions customers (e.g. 'Durasonic Earphones ... Dar Es Salaam Wholesale ...')."""
+    products = [p["product"] for p in r["possible_stockouts_this_week"] + r["zero_sales_weeks_last_4_weeks"]
+                + r["growing_over_last_4_weeks"] + r["declining_over_last_4_weeks"]]
+    customers = [c["customer"] for c in r["top_customers"]]
+    if item.get("about") in products + customers:
         return item["about"]
-    names = ([p["product"] for p in r["possible_stockouts_this_week"] + r["zero_sales_weeks_last_4_weeks"]
-              + r["growing_over_last_4_weeks"] + r["declining_over_last_4_weeks"]]
-             + [c["customer"] for c in r["top_customers"]])
-    text = f"{item['title']} {item['detail']}"
-    for name in sorted(names, key=len, reverse=True):  # longest first: most specific match
-        if name in text:
-            return name
+    for text in (item["title"], f"{item['title']} {item['detail']}"):  # the title first: it names the subject
+        for names in (products, customers):
+            for name in sorted(names, key=len, reverse=True):  # longest first: most specific match
+                if name in text:
+                    return name
     return ""
 
 
