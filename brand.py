@@ -32,9 +32,15 @@ PILL_BACKGROUND = {UP: "#E8F3EC", DOWN: "#F9E9E7", WARN: "#FBF3E3", MUTED: "#F0E
 INSIGHT_COLOURS = {"opportunity": UP, "problem": DOWN, "risk": WARN}
 INSIGHT_LABELS = {"opportunity": "Opportunity", "problem": "Problem", "risk": "Risk"}
 
+# Status badge above the verdict: same meaning colours.
+STATUS_COLOURS = {"good": UP, "watch": WARN, "tough": DOWN}
+
 # Fonts: Inter on the dashboard; email apps can't load web fonts, so email uses Arial.
+# Headlines and big numbers use a serif: Fraunces on the dashboard, Georgia in the email.
 DASHBOARD_FONT = "Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+DASHBOARD_SERIF = "Fraunces, Georgia, 'Times New Roman', serif"
 EMAIL_FONT = "Arial, Helvetica, sans-serif"
+EMAIL_SERIF = "Georgia, 'Times New Roman', serif"
 
 
 def business_name(default: str = "your business") -> str:
@@ -87,25 +93,21 @@ def pill(change, suffix: str, is_percent: bool = True) -> dict:
     return {"text": text, "colour": colour, "background": PILL_BACKGROUND[colour]}
 
 
-def kpi_cards(results: dict) -> list:
-    """The 3 headline cards, shared by the email and the dashboard.
-    Each card: label, value, pill (the change), and an optional small note."""
-    avg_now = results["average_order_value"]
-    avg_before = results.get("previous_average_order_value")
-    avg_change = ((avg_now - avg_before) / avg_before * 100) if avg_before else None
+def hero_stats(results: dict) -> list:
+    """The quiet row under the big sales number: [(label, value, colour), ...]."""
+    stats = [("Orders", f"{results['orders']:,}", INK)]
+    week_pct = results["sales_change_pct"]
+    if week_pct is not None:
+        colour = UP if week_pct > 0 else DOWN if week_pct < 0 else INK
+        stats.append(("vs last week", f"{'+' if week_pct > 0 else '−' if week_pct < 0 else ''}{abs(week_pct):.0f}%", colour))
+    if results["average_previous_4_weeks"]:
+        stats.append(("Normal week", aed(results["average_previous_4_weeks"]), INK))
+    return stats
 
-    # Every card gets a small "Last week: ..." note, so the cards line up.
-    return [
-        {"label": "Sales this week", "value": aed(results["total_sales"]),
-         "pill": pill(results["change_vs_4_week_average_pct"], "vs normal week"),
-         "note": f"Last week: {aed(results['previous_week_sales'])}"},
-        {"label": "Orders", "value": f"{results['orders']:,}",
-         "pill": pill(results["orders"] - results["previous_week_orders"], "vs last week", is_percent=False),
-         "note": f"Last week: {results['previous_week_orders']:,}"},
-        {"label": "Average order", "value": aed(avg_now),
-         "pill": pill(avg_change, "vs last week"),
-         "note": f"Last week: {aed(avg_before)}" if avg_before else ""},
-    ]
+
+def last_weeks(results: dict, count: int = 12) -> list:
+    """The last few weekly sales totals, oldest first (for the small hero sparkline)."""
+    return list(results["weekly_totals"].values())[-count:]
 
 
 def warning_text(results: dict):

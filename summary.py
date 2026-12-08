@@ -48,6 +48,7 @@ Each insight has:
 - "title": a short headline, max 8 words, e.g. "Kawashi Steel Pan 28cm ran out of stock".
 - "detail": ONE sentence with the key numbers.
 - "action": ONE specific thing to do, starting with a verb. Do not start with "Action:".
+- "about": the exact product or customer name from the JSON that the insight is about.
 
 What to cover:
 - Stock-outs ("zero_sales_weeks_last_4_weeks" or "possible_stockouts_this_week"): mention the
@@ -61,7 +62,7 @@ Plain, simple English. Short sentences. No jargon, no markdown, no emojis.
 Do NOT mention the report's date range.
 
 Reply with ONLY a JSON list, like:
-[{{"kind": "risk", "title": "...", "detail": "...", "action": "..."}}]
+[{{"kind": "risk", "title": "...", "detail": "...", "action": "...", "about": "..."}}]
 
 Numbers:
 {numbers}
@@ -115,8 +116,9 @@ def comparison_note(r: dict) -> str:
     return text
 
 
-def insight(kind: str, title: str, detail: str, action: str) -> dict:
-    return {"kind": kind, "title": title, "detail": detail, "action": action}
+def insight(kind: str, title: str, detail: str, action: str, about: str = "") -> dict:
+    """'about' = the exact product or customer name (used to rank actions by value)."""
+    return {"kind": kind, "title": title, "detail": detail, "action": action, "about": about}
 
 
 # ---------------------------------------------------------------------------
@@ -145,7 +147,7 @@ def gemini_summary(results: dict, api_key: str) -> list:
         parts = [str(item.get(k, "")).replace("**", "").strip() for k in ("title", "detail", "action")]
         if kind in KINDS and all(parts):
             parts[2] = re.sub(r"^(action|what to do)\s*:\s*", "", parts[2], flags=re.I)
-            insights.append(insight(kind, *parts))
+            insights.append(insight(kind, *parts, about=str(item.get("about", "")).strip()))
     if not insights:
         raise ValueError("Gemini returned no usable insights.")
 
@@ -208,7 +210,8 @@ def template_summary(r: dict) -> list:
             "problem", f"{p['product']} sold nothing this week",
             f"It normally sells about {p['average_weekly_units']} units "
             f"({aed(p['usual_weekly_sales'])}) a week, so it may be out of stock.",
-            f"Check stock today, and keep at least {p['suggested_minimum_stock_units']} units from now on."))
+            f"Check stock today, and keep at least {p['suggested_minimum_stock_units']} units from now on.",
+            p["product"]))
     elif r["zero_sales_weeks_last_4_weeks"]:
         p = r["zero_sales_weeks_last_4_weeks"][0]
         insights.append(insight(
@@ -216,7 +219,7 @@ def template_summary(r: dict) -> list:
             f"No sales in the week of {short_date(p['week_with_no_sales'])}, though it normally sells "
             f"about {p['average_weekly_units']} units ({aed(p['usual_weekly_sales'])}) a week.",
             f"Keep at least {p['suggested_minimum_stock_units']} units in stock and reorder "
-            f"as soon as you drop below that."))
+            f"as soon as you drop below that.", p["product"]))
 
     # 2. Growing product: who to offer it to.
     if r["growing_over_last_4_weeks"]:
@@ -234,7 +237,7 @@ def template_summary(r: dict) -> list:
             action = "Offer it to them on your next call."
         else:
             action = "Order extra stock so you don't run out."
-        insights.append(insight("opportunity", f"{p['product']} is growing", detail, action))
+        insights.append(insight("opportunity", f"{p['product']} is growing", detail, action, p["product"]))
 
     # 3. Falling product: who stopped (or cut back) buying it.
     if r["declining_over_last_4_weeks"]:
@@ -253,14 +256,14 @@ def template_summary(r: dict) -> list:
             detail += f", then {join_names(others)}." if others else "."
         who = "them" if lost else "your buyers"
         insights.append(insight("problem", f"{p['product']} sales dropped sharply", detail,
-                                f"Call {who} and ask why: price, quality, or a competitor?"))
+                                f"Call {who} and ask why: price, quality, or a competitor?", p["product"]))
 
     # 4. Best customer.
     if r["top_customers"]:
         c = r["top_customers"][0]
         insights.append(insight("opportunity", f"{c['customer']} was your best customer",
                                 f"{aed(c['sales'])} from {c['orders']} orders this week.",
-                                "Thank them, and offer a deal on a bigger next order."))
+                                "Thank them, and offer a deal on a bigger next order.", c["customer"]))
 
     # If it was a quiet week with little to say, at least report the headline numbers.
     if len(insights) < 3:

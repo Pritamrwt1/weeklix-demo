@@ -52,7 +52,7 @@ def main():
     email_html = build_email_html(results, summary)
     print(f"   Saved: {save_email(email_html)}  (open it in your browser to preview)")
     if "--send" in sys.argv:
-        send_email(email_html, email_subject(results), plain_text_version(results, summary))
+        send_email(email_html, email_subject(results, summary), plain_text_version(results, summary))
 
     print("\nDone! To see the dashboard, run:  python -m streamlit run dashboard.py")
 

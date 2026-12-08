@@ -12,6 +12,7 @@ summary, and builds both an email and a dashboard.
 | `clean_data.py` | Fixes dates, product names, numbers, missing values; drops duplicates and junk rows; flags refunds. Prints a cleaning log. |
 | `analyze.py` | Pure pandas. Picks the latest full week (Mon–Sun) and works out the key numbers. |
 | `summary.py` | Sends **only those numbers** to Gemini for 3–5 insight cards (opportunity / problem / risk, each with a "What to do"). With no API key, it uses a template instead. |
+| `briefing.py` | Turns the numbers into a briefing: the verdict sentence, the status badge (Good week / Watch out / Tough week), the email subject, and the actions ranked by estimated AED value. |
 | `brand.py` | The Weeklix brand: colours, number formats, KPI cards and change pills, shared by the email and dashboard. |
 | `send_email.py` | Builds the HTML email and saves it as `weekly_report.html`. It can also send it by SMTP. |
 | `dashboard.py` | Streamlit dashboard (Plotly charts): KPI and insight cards, trend, products, categories, growing/falling, customers. The data source is in **Settings** at the bottom. |
@@ -133,9 +134,19 @@ with a thin border, deep teal (`#0F5E5A`) as the only accent. Green, red and amb
 to mean up, down and warning. Set `BUSINESS_NAME` in `.env` (or Streamlit secrets) to show the
 client's name in the header and footer.
 
+Both read like an analyst's weekly briefing:
+- **A one-sentence verdict** at the top (serif: Fraunces on the dashboard, Georgia in the email), with a
+  status badge: **Good week** (sales at or above normal, at most 1 problem), **Tough week** (sales 10%+
+  below normal, or below normal with 2+ problems), otherwise **Watch out**.
+- **One big number** (sales this week) with a small 12-week chart.
+- **"3 things to do this week"**, ranked by an estimated weekly AED value, worked out only from
+  `analyze.py`'s numbers: a stock-out is worth what the product normally sells in a week; a falling or
+  growing product is worth the weekly difference vs the 4 weeks before.
+- The email subject and inbox preview come from the verdict, e.g. *"Good week: sales up 10%. 2 things to fix."*
+
 The email is built from tables with inline styles only (no `<style>` block, scripts or web fonts),
 so it works in Gmail and Outlook, on desktop and phone. Before/after screenshots are in
-`screenshots/` (open `screenshots/compare.html`).
+`screenshots/` (open `screenshots/compare.html` and `screenshots/round2/compare.html`).
 
 ## The AI summary (Gemini)
 
