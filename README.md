@@ -11,9 +11,11 @@ summary, and builds both an email and a dashboard.
 | `read_data.py` | Reads a CSV / Excel file or a public Google Sheet link (all columns as text). |
 | `clean_data.py` | Fixes dates, product names, numbers, missing values; drops duplicates and junk rows; flags refunds. Prints a cleaning log. |
 | `analyze.py` | Pure pandas. Picks the latest full week (Mon–Sun) and works out the key numbers. |
-| `summary.py` | Sends **only those numbers** to Gemini for a 3–5 bullet summary. With no API key, it uses a template instead. |
+| `summary.py` | Sends **only those numbers** to Gemini for 3–5 insight cards (opportunity / problem / risk, each with a "What to do"). With no API key, it uses a template instead. |
+| `brand.py` | The Weeklix brand: colours, number formats, KPI cards and change pills, shared by the email and dashboard. |
 | `send_email.py` | Builds the HTML email and saves it as `weekly_report.html`. It can also send it by SMTP. |
-| `dashboard.py` | Streamlit dashboard: summary, trend, products, categories, customers. |
+| `dashboard.py` | Streamlit dashboard (Plotly charts): KPI and insight cards, trend, products, categories, growing/falling, customers. The data source is in **Settings** at the bottom. |
+| `.streamlit/config.toml` | The dashboard's brand theme. |
 | `main.py` | Runs steps 1–5 in one go. |
 
 Sample data: `Weeklix sample sales.csv` (the messy original) and `Weeklix sample sales 2.csv`
@@ -124,6 +126,17 @@ python send_email.py "Weeklix sample sales.csv"
 - **Who to call about a falling product:** customers who bought it in the 4 weeks before but not in
   the last 4. If nobody stopped completely, the report names the ones who cut back the most.
 
+## Design
+
+One brand for the email and dashboard, defined in `brand.py`: warm off-white page, white cards
+with a thin border, deep teal (`#0F5E5A`) as the only accent. Green, red and amber are used only
+to mean up, down and warning. Set `BUSINESS_NAME` in `.env` (or Streamlit secrets) to show the
+client's name in the header and footer.
+
+The email is built from tables with inline styles only (no `<style>` block, scripts or web fonts),
+so it works in Gmail and Outlook, on desktop and phone. Before/after screenshots are in
+`screenshots/` (open `screenshots/compare.html`).
+
 ## The AI summary (Gemini)
 
 - Put your key in `.env` as `GEMINI_API_KEY=...`. Only the numbers from `analyze.py` are sent, never the sales rows.
@@ -189,6 +202,7 @@ git push -u origin main
    - **Python version:** 3.12 (or newer).
    - **Secrets:** paste the lines from `.streamlit/secrets.toml.example` with your real key:
      ```toml
+     BUSINESS_NAME = "Your client's business name"
      GEMINI_API_KEY = "your-real-key"
      GEMINI_MODEL = "gemini-2.5-flash"
      DATA_SOURCE = "Weeklix sample sales.csv"

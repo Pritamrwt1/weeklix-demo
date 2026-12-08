@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your weekly sales report</title>
+<style>
+  /* Phones: less padding, cards full width. Email apps that ignore this still look fine. */
+  @media (max-width: 480px) {
+    .pad { padding-left: 16px !important; padding-right: 16px !important; }
+    .card { max-width: 100% !important; margin: 4px 0 !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#eef1f5;font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f5;padding:16px 0;">
+    <tr><td align="center" style="padding:0 8px;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0"
+             style="max-width:600px;width:100%;background:#ffffff;border-radius:10px;">
+
+        <!-- Header -->
+        <tr><td class="pad" style="background:#257de0;padding:20px 28px;border-radius:10px 10px 0 0;">
+          <div style="color:#ffffff;font-size:13px;opacity:.85;">WEEKLIX</div>
+          <div style="color:#ffffff;font-size:22px;font-weight:bold;margin-top:4px;">Your weekly sales report</div>
+          <div style="color:#ffffff;font-size:14px;margin-top:4px;">30 Nov 2026 to 06 Dec 2026</div>
+        </td></tr>
+
+        <!-- Header cards -->
+        <tr><td class="pad" align="center" style="padding:18px 24px 4px 24px;">
+          <div class="card" style="display:inline-block;vertical-align:top;width:100%;max-width:170px;margin:4px;">
+  <div style="background:#f4f7fb;border-radius:8px;padding:14px 10px;text-align:center;">
+    <div style="font-size:12px;color:#666666;text-transform:uppercase;letter-spacing:.5px;">Sales this week</div>
+    <div style="font-size:24px;font-weight:bold;color:#191919;margin-top:4px;">AED 41,549</div>
+    <div style="font-size:12px;color:#666666;margin-top:2px;">73 orders</div>
+  </div>
+</div><div class="card" style="display:inline-block;vertical-align:top;width:100%;max-width:170px;margin:4px;">
+  <div style="background:#f4f7fb;border-radius:8px;padding:14px 10px;text-align:center;">
+    <div style="font-size:12px;color:#666666;text-transform:uppercase;letter-spacing:.5px;">vs last week</div>
+    <div style="font-size:24px;font-weight:bold;color:#008a17;margin-top:4px;">&#9650; 58%</div>
+    <div style="font-size:12px;color:#666666;margin-top:2px;">AED 26,241</div>
+  </div>
+</div><div class="card" style="display:inline-block;vertical-align:top;width:100%;max-width:170px;margin:4px;">
+  <div style="background:#f4f7fb;border-radius:8px;padding:14px 10px;text-align:center;">
+    <div style="font-size:12px;color:#666666;text-transform:uppercase;letter-spacing:.5px;">vs a normal week</div>
+    <div style="font-size:24px;font-weight:bold;color:#008a17;margin-top:4px;">&#9650; 10%</div>
+    <div style="font-size:12px;color:#666666;margin-top:2px;">4-week avg AED 37,919</div>
+  </div>
+</div>
+          <div style="font-size:13px;color:#7a5a00;background:#fff7e0;border-radius:6px;padding:8px 12px;margin:8px 4px 0 4px;text-align:left;">&#9888; Last week was low because Kawashi Steel Pan 28cm was out of stock, so the &ldquo;normal week&rdquo; comparison is the fairer one.</div>
+        </td></tr>
+
+        <!-- Summary -->
+        <tr><td class="pad" style="padding:14px 28px 0 28px;">
+          <div style="font-size:17px;font-weight:bold;color:#191919;margin-bottom:10px;">What you need to know</div>
+          <ul style="padding-left:20px;margin:0;font-size:15px;line-height:1.5;color:#333333;"><li style="margin-bottom:12px;">Sales were AED 41,549 from 73 orders: up 10% on a normal week and up 58% on last week. <br><strong style="color:#257de0;">Action:</strong> <strong>check stock of your best-sellers every Monday so no product runs out again.</strong></li><li style="margin-bottom:12px;">Kawashi Steel Pan 28cm sold nothing in the week of 23 Nov, but it normally sells about 312 units (AED 6,102) a week. <br><strong style="color:#257de0;">Action:</strong> <strong>keep at least 470 units in stock and reorder as soon as you drop below that.</strong></li><li style="margin-bottom:12px;">Feah Body Spray 200ml is growing: AED 25,529 in the last 4 weeks, up 39% on the 4 weeks before. Lagos Imports Ltd, Kampala Traders and Muscat Supplies bought the least of it (only AED 522 to AED 875 each). <br><strong style="color:#257de0;">Action:</strong> <strong>offer it to them on your next call.</strong></li><li style="margin-bottom:12px;">Durasonic Earphones fell 67% in the last 4 weeks (AED 12,124 down to AED 3,986). Nairobi Mart cut back the most (AED 1,966 down to AED 460), followed by Dar Es Salaam Wholesale and Kampala Traders. <br><strong style="color:#257de0;">Action:</strong> <strong>call them and ask why: price, quality, or a competitor?</strong></li><li style="margin-bottom:12px;">Muscat Supplies was your best customer this week: AED 8,927 from 13 orders. <br><strong style="color:#257de0;">Action:</strong> <strong>thank them and offer a deal on a bigger next order.</strong></li></ul>
+        </td></tr>
+
+        <!-- Button -->
+        <tr><td class="pad" align="center" style="padding:12px 28px 28px 28px;">
+          <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+            <td style="background:#257de0;border-radius:6px;">
+              <a href="https://weeklix-demo-9mwk7ml78b3ns4ewthbnkv.streamlit.app/"
+                 style="display:inline-block;color:#ffffff;text-decoration:none;font-weight:bold;
+                        font-size:16px;padding:14px 32px;">View full dashboard</a>
+            </td>
+          </tr></table>
+        </td></tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

@@ -22,8 +22,8 @@ from dotenv import load_dotenv
 from analyze import analyze
 from clean_data import clean_data
 from read_data import read_data
-from send_email import build_email_html, email_subject, save_email, send_email
-from summary import make_summary
+from send_email import build_email_html, email_subject, plain_text_version, save_email, send_email
+from summary import as_text, make_summary
 
 load_dotenv()
 
@@ -44,16 +44,15 @@ def main():
           f"AED {results['total_sales']:,.0f} from {results['orders']} orders")
 
     print("4. Writing the summary...")
-    summary = make_summary(results)  # logs who wrote it: "[summary] Written by: ..."
+    summary = make_summary(results)  # logs who wrote it: "[summary] Source: ..."
     print()
-    for bullet in summary["bullets"]:
-        print(f"   - {bullet}\n")
+    print("   " + as_text(summary).replace("\n", "\n   ") + "\n")
 
     print("5. Building the email...")
     email_html = build_email_html(results, summary)
     print(f"   Saved: {save_email(email_html)}  (open it in your browser to preview)")
     if "--send" in sys.argv:
-        send_email(email_html, email_subject(results))
+        send_email(email_html, email_subject(results), plain_text_version(results, summary))
 
     print("\nDone! To see the dashboard, run:  python -m streamlit run dashboard.py")
 

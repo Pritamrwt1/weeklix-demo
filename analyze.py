@@ -280,6 +280,7 @@ def analyze(df: pd.DataFrame) -> dict:
         "orders": orders_now,
         "previous_week_orders": orders_before,
         "average_order_value": round(total_now / orders_now, 2) if orders_now else 0,
+        "previous_average_order_value": round(total_before / orders_before, 2) if orders_before else 0,
         "refunds_count": int(len(refunds)),
         "refunds_amount": round(float(refunds["amount"].sum()), 2),
         "refunds_all_weeks_count": int(len(all_refunds)),
