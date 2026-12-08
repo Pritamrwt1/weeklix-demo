@@ -40,14 +40,10 @@
         "rule": "cream-palette",
         "value": "*",
         "files": [
-          "brand.py",
-          "dashboard.py",
-          "mockup_A.html",
-          "send_email.py",
-          "weekly_report.html"
+          "mockup_A.html"
         ],
         "createdAt": "2026-12-08T15:45:36.090Z",
-        "reason": "Pinned by the user's brief: The Monday Briefing, warm paper like the FT front page (salmon #FBEEE2)"
+        "reason": "Archived mockup from the earlier salmon 'Monday Briefing' direction (pinned by the user's brief at the time); superseded"
       },
       {
         "rule": "cream-palette",
@@ -57,6 +53,15 @@
         ],
         "createdAt": "2026-12-08T15:48:57.267Z",
         "reason": "Same pinned Monday Briefing salmon paper as the shipped email (archived email snapshot and comparison page)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "mockup_C.html"
+        ],
+        "createdAt": "2026-12-08T23:12:16.265Z",
+        "reason": "Claude: archived mockup from an earlier design round (salmon newsprint direction), kept as a record; superseded by the shipped grey/white design and not used by the app"
       }
     ]
   }
