@@ -1,0 +1,860 @@
+Party Name,Invoice Date,Item,Quantity Sold,Rate,Total,Salesman,Mode
+Nairobi Mart,14 Sep 2026,FEAH BODY SPRAY 200ML,99,9.5,940.50,Omar,Credit
+Walk-in,14.09.2026,Timmy Dish Liquid 1L,99,4.25,420.75,Ravi,Cash
+Al Noor Trading,14.09.2026,Napoleon Perfume 100ml,59,18.0,1062.00,Omar,Cash
+Al Noor Trading,14.09.2026,Kawashi Steel Pan 28cm,34,19.8,673.20,Fatima,Credit
+Kampala Traders,14.09.2026,Kawashi Steel Pan 28cm,96,19.8,1900.80,Ravi,Credit
+Al Noor Trading,14.09.2026,Baby Diana Wipes 80pc,80,3.75,300.00,Ravi,Credit
+Muscat Supplies,14.09.2026,Stationery Gel Pen 10pk,59,3.0,177.00,Fatima,Credit
+Lagos Imports Ltd,14 Sep 2026,Kawashi Steel Pan 28cm,102,22.0,2244.00,Ravi,Cash
+Riyadh General Store,14.09.2026,Durasonic Earphones,17,11.5,195.50,Omar,Credit
+Dar Es Salaam Wholesale,15.09.2026,Party Balloons 50pk,68,4.75,323.00,Fatima,Credit
+Riyadh General Store,15.09.2026,Solo Luggage 24in,4,76.5,306.00,Ravi,Credit
+Riyadh General Store,15.09.2026,Kawashi Steel Pan 28cm,110,22.0,"2,420.00",Fatima,Cash
+Riyadh General Store,15.09.2026,Solo Luggage 24in,9,85.0,765.00,Ravi,Cash
+Dar Es Salaam Wholesale,15.09.2026,STATIONERY GEL PEN 10PK,36,3.0,108.00,Ravi,Cash
+Karachi Bazaar Co,15 Sep 2026,Stationery Gel Pen 10pk,92,3.0,276.00,Ravi,Credit
+Dar Es Salaam Wholesale,15.09.2026,Lady Diana Hair Oil,53,6.0,318.00,Omar,Bank Transfer
+Lagos Imports Ltd,15.09.2026,Party Balloons 50pk,34,5.0,170.00,Omar,Credit
+Lagos Imports Ltd,15.09.2026,Excel Power Extension 4way,78,14.0,1092.00,Ravi,Cash
+Muscat Supplies,15.09.2026,Durasonic Earphones,15,10.35,155.25,Ravi,Credit
+Walk-in,15.09.2026,Feah Body Spray 200ml,98,9.03,884.45,Ravi,Cash
+Nairobi Mart,15.09.2026,Timmy Dish Liquid 1L,52,4.25,221.00,Fatima,Bank Transfer
+Muscat Supplies,16 Sep 2026,Solo Luggage 24in,6,85.0,510.00,Omar,Cash
+Al Noor Trading,16.09.2026,Easyclean Scrub Pad 6pk,104,2.25,234.00,Ravi,Credit
+Riyadh General Store,16.09.2026,Napoleon Perfume 100ml,30,18.0,540.00,Fatima,Credit
+Muscat Supplies,16.09.2026,Timmy Dish Liquid 1L,69,4.25,293.25,Ravi,Credit
+Muscat Supplies,16.09.2026,Timmy Dish Liquid 1L,63,4.25,267.75,Ravi,Credit
+Lagos Imports Ltd,16.09.2026,EASYCLEAN SCRUB PAD 6PK,115,2.5,287.50,Fatima,Credit
+Walk-in,16.09.2026,Timmy Dish Liquid 1L,-1,3.83,-3.83,Fatima,Refund
+Lagos Imports Ltd,16 Sep 2026,Party Balloons 50pk,59,4.5,265.50,Fatima,Cash
+Karachi Bazaar Co,16.09.2026,Feah Body Spray 200ml,115,9.5,1092.50,Ravi,Credit
+Dar Es Salaam Wholesale,16.09.2026,Kawashi Steel Pan 28cm,22,19.8,435.60,Fatima,Cash
+Kampala Traders,16.09.2026,Stationery Gel Pen 10pk,79,2.85,225.15,Fatima,Bank Transfer
+Walk-in,16.09.2026,Timmy Dish Liquid 1L,36,3.83,137.70,Omar,Bank Transfer
+Walk-in,16.09.2026,Durasonic Earphones,81,10.92,884.92,Ravi,Bank Transfer
+Dar Es Salaam Wholesale,17.09.2026,Easyclean Scrub Pad 6pk,21,2.25,47.25,Ravi,Credit
+Dar Es Salaam Wholesale,17 Sep 2026,Easyclean Scrub Pad 6pk,35,2.5,87.50,Ravi,Credit
+Riyadh General Store,17.09.2026,Kawashi Steel Pan 28cm,13,22.0,286.00,Fatima,Cash
+Lagos Imports Ltd,17.09.2026,Napoleon Perfume 100ml,33,18.0,594.00,Ravi,Cash
+Walk-in,17.09.2026,Excel Power Extension 4way,7,12.6,88.20,Omar,Credit
+Nairobi Mart,17.09.2026,BABY DIANA WIPES 80PC,20,3.75,75.00,Omar,Cash
+Muscat Supplies,17.09.2026,Stationery Gel Pen 10pk,93,3.0,279.00,Ravi,Cash
+Nairobi Mart,17.09.2026,Solo Luggage 24in,10,80.75,807.50,Fatima,Credit
+Walk-in,17 Sep 2026,Timmy Dish Liquid 1L,89,4.04,359.34,Ravi,Credit
+Walk-in,17.09.2026,Stationery Gel Pen 10pk,67,3.0,201.00,Fatima,Credit
+Lagos Imports Ltd,17.09.2026,Kawashi Steel Pan 28cm,12,22.0,264.00,Omar,Cash
+Riyadh General Store,17.09.2026,Baby Diana Wipes 80pc,7,3.75,26.25,Fatima,Bank Transfer
+Dar Es Salaam Wholesale,17.09.2026,Party Balloons 50pk,88,5.0,440.00,Fatima,Credit
+Karachi Bazaar Co,19.09.2026,Durasonic Earphones,120,11.5,1380.00,Ravi,Cash
+Walk-in,19.09.2026,Feah Body Spray 200ml,79,9.03,712.98,Ravi,Credit
+Riyadh General Store,19 Sep 2026,Stationery Gel Pen 10pk,74,3.0,222.00,Fatima,Cash
+Al Noor Trading,19.09.2026,Kawashi Steel Pan 28cm,42,22.0,924.00,Fatima,Credit
+Dar Es Salaam Wholesale,19.09.2026,Durasonic Earphones,94,10.35,972.90,Fatima,Credit
+Dar Es Salaam Wholesale,19.09.2026,FEAH BODY SPRAY 200ML,54,9.5,513.00,Ravi,Bank Transfer
+Dar Es Salaam Wholesale,19.09.2026,Timmy Dish Liquid 1L,57,4.04,230.14,Omar,Credit
+Lagos Imports Ltd,19.09.2026,Party Balloons 50pk,74,5.0,370.00,Ravi,Credit
+Lagos Imports Ltd,19.09.2026,Baby Diana Wipes 80pc,108,3.38,364.50,Fatima,Cash
+Nairobi Mart,19 Sep 2026,Timmy Dish Liquid 1L,40,4.04,161.50,Fatima,Cash
+Karachi Bazaar Co,19.09.2026,Kawashi Steel Pan 28cm,73,20.9,1525.70,Ravi,Cash
+Nairobi Mart,19.09.2026,Stationery Gel Pen 10pk,48,3.0,144.00,Fatima,Credit
+Al Noor Trading,19.09.2026,Party Balloons 50pk,88,5.0,440.00,Ravi,Cash
+Dar Es Salaam Wholesale,19.09.2026,Excel Power Extension 4way,59,13.3,784.70,Fatima,Cash
+Lagos Imports Ltd,19.09.2026,Durasonic Earphones,29,11.5,333.50,Ravi,Cash
+Muscat Supplies,20.09.2026,Solo Luggage 24in,8,76.5,612.00,Omar,Credit
+Nairobi Mart,20 Sep 2026,Excel Power Extension 4way,117,14.0,1638.00,Fatima,Bank Transfer
+Muscat Supplies,20.09.2026,Easyclean Scrub Pad 6pk,32,2.25,72.00,Fatima,Credit
+Lagos Imports Ltd,20.09.2026,LADY DIANA HAIR OIL,6,5.7,34.20,Omar,Cash
+Dar Es Salaam Wholesale,20.09.2026,Timmy Dish Liquid 1L,90,4.25,382.50,Omar,Bank Transfer
+Muscat Supplies,20.09.2026,Solo Luggage 24in,6,85.0,510.00,Omar,Cash
+Walk-in,20.09.2026,Lady Diana Hair Oil,58,5.4,313.20,Fatima,Bank Transfer
+Al Noor Trading,20.09.2026,Napoleon Perfume 100ml,36,16.2,583.20,Omar,Credit
+Kampala Traders,20 Sep 2026,Napoleon Perfume 100ml,13,18.0,234.00,Omar,Cash
+Karachi Bazaar Co,20.09.2026,Feah Body Spray 200ml,70,9.5,665.00,Omar,Cash
+Kampala Traders,21.09.2026,Timmy Dish Liquid 1L,105,4.25,446.25,Ravi,Cash
+Nairobi Mart,21.09.2026,Stationery Gel Pen 10pk,47,2.85,133.95,Ravi,Bank Transfer
+Al Noor Trading,21.09.2026,Timmy Dish Liquid 1L,117,4.04,472.39,Fatima,Credit
+Nairobi Mart,21.09.2026,Napoleon Perfume 100ml,100,18.0,1800.00,Ravi,Credit
+Walk-in,21.09.2026,Party Balloons 50pk,18,5.0,90.00,Ravi,Cash
+Muscat Supplies,21 Sep 2026,Durasonic Earphones,21,11.5,241.50,Fatima,Bank Transfer
+Walk-in,21.09.2026,EASYCLEAN SCRUB PAD 6PK,9,2.5,22.50,Omar,Credit
+Nairobi Mart,21.09.2026,Feah Body Spray 200ml,134,9.5,1273.00,Fatima,Credit
+Walk-in,21.09.2026,Timmy Dish Liquid 1L,99,4.04,399.71,Omar,Cash
+Muscat Supplies,21.09.2026,Feah Body Spray 200ml,100,8.55,855.00,Omar,Cash
+Karachi Bazaar Co,21.09.2026,Feah Body Spray 200ml,5,9.5,47.50,Fatima,Bank Transfer
+Kampala Traders,21.09.2026,Solo Luggage 24in,1,85.0,85.00,Omar,Bank Transfer
+Walk-in,21 Sep 2026,Kawashi Steel Pan 28cm,92,22.0,2024.00,Omar,Cash
+Nairobi Mart,21.09.2026,Timmy Dish Liquid 1L,39,4.25,165.75,Fatima,Bank Transfer
+Lagos Imports Ltd,21.09.2026,Timmy Dish Liquid 1L,38,4.25,161.50,Ravi,Credit
+Lagos Imports Ltd,21.09.2026,Easyclean Scrub Pad 6pk,6,2.5,15.00,Ravi,Credit
+Muscat Supplies,22.09.2026,Party Balloons 50pk,100,5.0,500.00,Fatima,Cash
+Kampala Traders,22.09.2026,Easyclean Scrub Pad 6pk,21,2.5,52.50,Omar,Cash
+Kampala Traders,22.09.2026,Party Balloons 50pk,57,5.0,285.00,Ravi,Bank Transfer
+Walk-in,22 Sep 2026,STATIONERY GEL PEN 10PK,120,3.0,360.00,Omar,Bank Transfer
+Riyadh General Store,22.09.2026,Lady Diana Hair Oil,90,6.0,540.00,Ravi,Cash
+Riyadh General Store,22.09.2026,Easyclean Scrub Pad 6pk,92,2.5,230.00,Omar,Cash
+Al Noor Trading,22.09.2026,Feah Body Spray 200ml,106,9.02,956.65,Omar,Credit
+Kampala Traders,22.09.2026,Stationery Gel Pen 10pk,105,3.0,315.00,Ravi,Credit
+Kampala Traders,22.09.2026,Solo Luggage 24in,2,76.5,153.00,Fatima,Bank Transfer
+Karachi Bazaar Co,22.09.2026,Feah Body Spray 200ml,21,9.5,199.50,Ravi,Credit
+Walk-in,22 Sep 2026,Party Balloons 50pk,70,4.75,332.50,Fatima,Bank Transfer
+Muscat Supplies,22.09.2026,Excel Power Extension 4way,40,14.0,560.00,Fatima,Bank Transfer
+Nairobi Mart,22.09.2026,Kawashi Steel Pan 28cm,33,22.0,726.00,Omar,Cash
+Riyadh General Store,22.09.2026,Kawashi Steel Pan 28cm,30,20.9,627.00,Omar,Bank Transfer
+Nairobi Mart,22.09.2026,Easyclean Scrub Pad 6pk,19,2.38,45.12,Fatima,Bank Transfer
+Walk-in,23.09.2026,Durasonic Earphones,33,11.5,379.50,Omar,Cash
+Riyadh General Store,23.09.2026,PARTY BALLOONS 50PK,-1,4.5,-4.50,Fatima,Refund
+Walk-in,23 Sep 2026,Solo Luggage 24in,4,85.0,340.00,Omar,Cash
+Dar Es Salaam Wholesale,23.09.2026,Easyclean Scrub Pad 6pk,62,2.5,155.00,Fatima,Cash
+Walk-in,23.09.2026,Napoleon Perfume 100ml,45,17.1,769.50,Omar,Cash
+Walk-in,23.09.2026,Timmy Dish Liquid 1L,107,4.04,432.01,Ravi,Credit
+Lagos Imports Ltd,23.09.2026,Feah Body Spray 200ml,85,9.5,807.50,Ravi,Cash
+Al Noor Trading,23.09.2026,Durasonic Earphones,36,11.5,414.00,Omar,Cash
+Nairobi Mart,23.09.2026,Kawashi Steel Pan 28cm,91,22.0,2002.00,Omar,Credit
+Dar Es Salaam Wholesale,23 Sep 2026,Napoleon Perfume 100ml,113,18.0,2034.00,Fatima,Cash
+Nairobi Mart,23.09.2026,Timmy Dish Liquid 1L,8,4.25,34.00,Fatima,Cash
+Riyadh General Store,23.09.2026,Party Balloons 50pk,86,4.5,387.00,Ravi,Cash
+Muscat Supplies,23.09.2026,Stationery Gel Pen 10pk,26,3.0,78.00,Ravi,Credit
+Walk-in,23.09.2026,Baby Diana Wipes 80pc,91,3.75,341.25,Fatima,Cash
+Dar Es Salaam Wholesale,23.09.2026,NAPOLEON PERFUME 100ML,82,18.0,1476.00,Fatima,Cash
+Nairobi Mart,23.09.2026,Feah Body Spray 200ml,48,9.5,456.00,Omar,Cash
+Kampala Traders,23 Sep 2026,Party Balloons 50pk,78,5.0,390.00,Fatima,Cash
+Karachi Bazaar Co,24.09.2026,Party Balloons 50pk,91,4.75,432.25,Fatima,Cash
+Kampala Traders,24.09.2026,Solo Luggage 24in,8,85.0,680.00,Fatima,Bank Transfer
+Dar Es Salaam Wholesale,24.09.2026,Napoleon Perfume 100ml,119,18.0,2142.00,Omar,Credit
+Walk-in,24.09.2026,Durasonic Earphones,114,10.92,1245.45,Omar,Credit
+Al Noor Trading,24.09.2026,Durasonic Earphones,120,10.35,1242.00,Fatima,Credit
+Nairobi Mart,24.09.2026,Baby Diana Wipes 80pc,58,3.75,217.50,Omar,Cash
+Riyadh General Store,24 Sep 2026,Lady Diana Hair Oil,58,5.7,330.60,Fatima,Credit
+Karachi Bazaar Co,24.09.2026,Timmy Dish Liquid 1L,34,4.04,137.27,Omar,Credit
+Lagos Imports Ltd,24.09.2026,Excel Power Extension 4way,45,12.6,567.00,Ravi,Credit
+Nairobi Mart,24.09.2026,Solo Luggage 24in,2,85.0,170.00,Omar,Bank Transfer
+Riyadh General Store,24.09.2026,DURASONIC EARPHONES,66,11.5,759.00,Omar,Bank Transfer
+Dar Es Salaam Wholesale,26.09.2026,Solo Luggage 24in,-5,85.0,-425.00,Ravi,Refund
+Dar Es Salaam Wholesale,26.09.2026,Timmy Dish Liquid 1L,35,4.25,148.75,Fatima,Cash
+Muscat Supplies,26 Sep 2026,Napoleon Perfume 100ml,32,17.1,547.20,Ravi,Bank Transfer
+Al Noor Trading,26.09.2026,Feah Body Spray 200ml,40,9.5,380.00,Omar,Credit
+Lagos Imports Ltd,26.09.2026,Napoleon Perfume 100ml,89,18.0,1602.00,Ravi,Cash
+Al Noor Trading,26.09.2026,Solo Luggage 24in,2,80.75,161.50,Ravi,Credit
+Muscat Supplies,26.09.2026,Excel Power Extension 4way,102,13.3,1356.60,Omar,Cash
+Karachi Bazaar Co,26.09.2026,Timmy Dish Liquid 1L,115,4.04,464.31,Ravi,Cash
+Lagos Imports Ltd,26.09.2026,Feah Body Spray 200ml,54,9.5,513.00,Fatima,Cash
+Kampala Traders,26 Sep 2026,Napoleon Perfume 100ml,73,18.0,1314.00,Ravi,Credit
+Dar Es Salaam Wholesale,27.09.2026,Easyclean Scrub Pad 6pk,104,2.38,247.00,Omar,Cash
+Muscat Supplies,27.09.2026,Durasonic Earphones,27,10.35,279.45,Omar,Credit
+Kampala Traders,27.09.2026,PARTY BALLOONS 50PK,48,5.0,240.00,Omar,Cash
+Dar Es Salaam Wholesale,27.09.2026,Lady Diana Hair Oil,60,6.0,360.00,Ravi,Credit
+Al Noor Trading,27.09.2026,Party Balloons 50pk,81,5.0,405.00,Ravi,Bank Transfer
+Lagos Imports Ltd,27.09.2026,Napoleon Perfume 100ml,93,18.0,1674.00,Omar,Bank Transfer
+Nairobi Mart,27 Sep 2026,Party Balloons 50pk,53,4.75,251.75,Omar,Cash
+Muscat Supplies,27.09.2026,Lady Diana Hair Oil,79,6.0,474.00,Fatima,Credit
+Karachi Bazaar Co,27.09.2026,Napoleon Perfume 100ml,82,18.0,1476.00,Omar,Bank Transfer
+Lagos Imports Ltd,27.09.2026,Easyclean Scrub Pad 6pk,59,2.5,147.50,Ravi,Credit
+Walk-in,28.09.2026,Excel Power Extension 4way,65,12.6,819.00,Omar,Bank Transfer
+Muscat Supplies,28.09.2026,Stationery Gel Pen 10pk,63,3.0,189.00,Fatima,Bank Transfer
+Riyadh General Store,28.09.2026,Durasonic Earphones,100,10.35,1035.00,Omar,Bank Transfer
+Muscat Supplies,28 Sep 2026,Kawashi Steel Pan 28cm,56,22.0,"1,232.00",Fatima,Credit
+Riyadh General Store,28.09.2026,Kawashi Steel Pan 28cm,50,22.0,1100.00,Omar,Bank Transfer
+Dar Es Salaam Wholesale,28.09.2026,BABY DIANA WIPES 80PC,76,3.75,285.00,Omar,Cash
+Nairobi Mart,28.09.2026,Easyclean Scrub Pad 6pk,29,2.5,72.50,Fatima,Cash
+Walk-in,28.09.2026,Napoleon Perfume 100ml,94,18.0,1692.00,Omar,Cash
+Karachi Bazaar Co,28.09.2026,Feah Body Spray 200ml,84,9.5,798.00,Ravi,Cash
+Kampala Traders,28.09.2026,Baby Diana Wipes 80pc,36,3.56,128.25,Ravi,Bank Transfer
+Lagos Imports Ltd,28 Sep 2026,Excel Power Extension 4way,114,14.0,1596.00,Ravi,Bank Transfer
+Lagos Imports Ltd,28.09.2026,Baby Diana Wipes 80pc,106,3.75,397.50,Ravi,Bank Transfer
+Muscat Supplies,29.09.2026,Excel Power Extension 4way,28,14.0,392.00,Ravi,Cash
+Karachi Bazaar Co,29.09.2026,Lady Diana Hair Oil,78,6.0,468.00,Ravi,Credit
+Kampala Traders,29.09.2026,Lady Diana Hair Oil,110,6.0,660.00,Fatima,Cash
+Dar Es Salaam Wholesale,29.09.2026,Napoleon Perfume 100ml,41,17.1,701.10,Ravi,Cash
+Walk-in,29.09.2026,Stationery Gel Pen 10pk,66,3.0,198.00,Ravi,Credit
+Muscat Supplies,29 Sep 2026,Solo Luggage 24in,1,76.5,76.50,Omar,Credit
+Walk-in,29.09.2026,TIMMY DISH LIQUID 1L,43,4.25,182.75,Fatima,Credit
+Nairobi Mart,29.09.2026,Solo Luggage 24in,4,85.0,340.00,Ravi,Bank Transfer
+Riyadh General Store,29.09.2026,Lady Diana Hair Oil,97,6.0,582.00,Omar,Cash
+Nairobi Mart,29.09.2026,Stationery Gel Pen 10pk,73,3.0,219.00,Omar,Credit
+Lagos Imports Ltd,29.09.2026,Party Balloons 50pk,116,4.75,551.00,Ravi,Cash
+Muscat Supplies,30.09.2026,Easyclean Scrub Pad 6pk,33,2.5,82.50,Ravi,Credit
+Kampala Traders,30 Sep 2026,Party Balloons 50pk,107,5.0,535.00,Omar,Cash
+Muscat Supplies,30.09.2026,Lady Diana Hair Oil,92,6.0,552.00,Fatima,Credit
+Muscat Supplies,30.09.2026,Feah Body Spray 200ml,42,9.5,399.00,Omar,Cash
+Dar Es Salaam Wholesale,30.09.2026,Baby Diana Wipes 80pc,93,3.38,313.88,Fatima,Bank Transfer
+Nairobi Mart,30.09.2026,Party Balloons 50pk,15,5.0,75.00,Fatima,Credit
+Nairobi Mart,30.09.2026,Stationery Gel Pen 10pk,17,3.0,51.00,Omar,Bank Transfer
+Al Noor Trading,30.09.2026,Durasonic Earphones,44,10.35,455.40,Ravi,Credit
+Muscat Supplies,30 Sep 2026,DURASONIC EARPHONES,62,10.92,677.35,Fatima,Credit
+Nairobi Mart,30.09.2026,Napoleon Perfume 100ml,81,16.2,1312.20,Fatima,Credit
+Walk-in,30.09.2026,Lady Diana Hair Oil,36,6.0,216.00,Fatima,Cash
+Al Noor Trading,30.09.2026,Easyclean Scrub Pad 6pk,14,2.5,35.00,Fatima,Cash
+Lagos Imports Ltd,01.10.2026,Durasonic Earphones,86,10.92,939.55,Fatima,Cash
+Riyadh General Store,01.10.2026,Excel Power Extension 4way,57,14.0,798.00,Fatima,Cash
+Karachi Bazaar Co,01.10.2026,Party Balloons 50pk,61,5.0,305.00,Ravi,Credit
+Kampala Traders,01 Oct 2026,Lady Diana Hair Oil,64,6.0,384.00,Omar,Bank Transfer
+Al Noor Trading,01.10.2026,Solo Luggage 24in,2,85.0,170.00,Fatima,Bank Transfer
+Riyadh General Store,01.10.2026,Napoleon Perfume 100ml,10,17.1,171.00,Fatima,Credit
+Dar Es Salaam Wholesale,01.10.2026,Napoleon Perfume 100ml,10,18.0,180.00,Omar,Credit
+Dar Es Salaam Wholesale,01.10.2026,Easyclean Scrub Pad 6pk,74,2.38,175.75,Omar,Cash
+Muscat Supplies,01.10.2026,Feah Body Spray 200ml,32,9.5,304.00,Omar,Cash
+Dar Es Salaam Wholesale,03.10.2026,KAWASHI STEEL PAN 28CM,112,22.0,2464.00,Omar,Cash
+Kampala Traders,03 Oct 2026,Solo Luggage 24in,1,76.5,76.50,Ravi,Cash
+Nairobi Mart,03.10.2026,Lady Diana Hair Oil,8,5.4,43.20,Omar,Credit
+Dar Es Salaam Wholesale,03.10.2026,Solo Luggage 24in,3,85.0,255.00,Fatima,Cash
+Al Noor Trading,03.10.2026,Baby Diana Wipes 80pc,85,3.56,302.81,Omar,Credit
+Riyadh General Store,03.10.2026,Feah Body Spray 200ml,35,8.55,299.25,Ravi,Credit
+Dar Es Salaam Wholesale,03.10.2026,Party Balloons 50pk,116,4.5,522.00,Ravi,Cash
+Walk-in,03.10.2026,Solo Luggage 24in,2,80.75,161.50,Ravi,Cash
+Lagos Imports Ltd,03 Oct 2026,Easyclean Scrub Pad 6pk,9,2.38,21.38,Ravi,Bank Transfer
+Muscat Supplies,03.10.2026,Excel Power Extension 4way,57,13.3,758.10,Omar,Cash
+Nairobi Mart,04.10.2026,Excel Power Extension 4way,116,14.0,1624.00,Ravi,Credit
+Kampala Traders,04.10.2026,Easyclean Scrub Pad 6pk,102,2.25,229.50,Ravi,Cash
+Riyadh General Store,04.10.2026,Baby Diana Wipes 80pc,73,3.56,260.06,Omar,Bank Transfer
+Al Noor Trading,04.10.2026,DURASONIC EARPHONES,34,10.92,371.45,Fatima,Bank Transfer
+Muscat Supplies,04.10.2026,Durasonic Earphones,48,10.35,496.80,Ravi,Cash
+Lagos Imports Ltd,04 Oct 2026,Napoleon Perfume 100ml,70,18.0,1260.00,Ravi,Bank Transfer
+Kampala Traders,04.10.2026,Baby Diana Wipes 80pc,75,3.75,281.25,Ravi,Credit
+Walk-in,04.10.2026,Baby Diana Wipes 80pc,96,3.75,360.00,Fatima,Bank Transfer
+Dar Es Salaam Wholesale,04.10.2026,Durasonic Earphones,111,10.92,1212.67,Ravi,Credit
+Dar Es Salaam Wholesale,04.10.2026,Solo Luggage 24in,5,76.5,382.50,Fatima,Credit
+Nairobi Mart,05.10.2026,Lady Diana Hair Oil,83,5.7,473.10,Ravi,Cash
+Karachi Bazaar Co,05.10.2026,Durasonic Earphones,77,11.5,885.50,Omar,Credit
+Nairobi Mart,05 Oct 2026,Excel Power Extension 4way,60,14.0,840.00,Fatima,Credit
+Muscat Supplies,05.10.2026,Excel Power Extension 4way,106,14.0,1484.00,Ravi,Bank Transfer
+Al Noor Trading,05.10.2026,Baby Diana Wipes 80pc,26,3.75,97.50,Ravi,Cash
+Lagos Imports Ltd,05.10.2026,Stationery Gel Pen 10pk,16,2.85,45.60,Ravi,Cash
+Muscat Supplies,05.10.2026,NAPOLEON PERFUME 100ML,13,18.0,234.00,Fatima,Credit
+Kampala Traders,05.10.2026,Party Balloons 50pk,114,4.5,513.00,Omar,Bank Transfer
+Lagos Imports Ltd,05.10.2026,Excel Power Extension 4way,84,13.3,1117.20,Ravi,Bank Transfer
+Dar Es Salaam Wholesale,05 Oct 2026,Party Balloons 50pk,24,5.0,120.00,Fatima,Bank Transfer
+Karachi Bazaar Co,05.10.2026,Easyclean Scrub Pad 6pk,63,2.5,157.50,Omar,Cash
+Dar Es Salaam Wholesale,05.10.2026,Excel Power Extension 4way,116,14.0,1624.00,Omar,Cash
+Walk-in,05.10.2026,Baby Diana Wipes 80pc,9,3.75,33.75,Fatima,Credit
+Kampala Traders,05.10.2026,Stationery Gel Pen 10pk,108,2.85,307.80,Omar,Credit
+Walk-in,05.10.2026,Party Balloons 50pk,96,4.75,456.00,Omar,Cash
+Nairobi Mart,06.10.2026,Kawashi Steel Pan 28cm,82,22.0,1804.00,Ravi,Credit
+Lagos Imports Ltd,06 Oct 2026,Napoleon Perfume 100ml,37,18.0,666.00,Ravi,Cash
+Dar Es Salaam Wholesale,06.10.2026,Napoleon Perfume 100ml,115,18.0,2070.00,Omar,Bank Transfer
+Muscat Supplies,06.10.2026,Durasonic Earphones,78,11.5,897.00,Omar,Bank Transfer
+Dar Es Salaam Wholesale,06.10.2026,KAWASHI STEEL PAN 28CM,64,22.0,1408.00,Omar,Bank Transfer
+Muscat Supplies,06.10.2026,Party Balloons 50pk,6,4.75,28.50,Omar,Credit
+Riyadh General Store,06.10.2026,Timmy Dish Liquid 1L,14,4.04,56.52,Omar,Credit
+Muscat Supplies,06.10.2026,Feah Body Spray 200ml,150,9.03,1353.75,Ravi,Cash
+Dar Es Salaam Wholesale,06 Oct 2026,Solo Luggage 24in,7,85.0,595.00,Ravi,Bank Transfer
+Lagos Imports Ltd,06.10.2026,Kawashi Steel Pan 28cm,54,20.9,1128.60,Ravi,Credit
+Kampala Traders,07.10.2026,Lady Diana Hair Oil,42,6.0,252.00,Fatima,Credit
+Riyadh General Store,07.10.2026,Kawashi Steel Pan 28cm,21,19.8,415.80,Omar,Credit
+Muscat Supplies,07.10.2026,Easyclean Scrub Pad 6pk,39,2.5,97.50,Fatima,Cash
+Dar Es Salaam Wholesale,07.10.2026,Solo Luggage 24in,6,85.0,510.00,Omar,Cash
+Kampala Traders,07.10.2026,Timmy Dish Liquid 1L,101,4.25,429.25,Omar,Credit
+Al Noor Trading,07 Oct 2026,Excel Power Extension 4way,16,13.3,212.80,Fatima,Bank Transfer
+Riyadh General Store,07.10.2026,Easyclean Scrub Pad 6pk,20,2.38,47.50,Ravi,Bank Transfer
+Lagos Imports Ltd,07.10.2026,NAPOLEON PERFUME 100ML,53,18.0,954.00,Fatima,Credit
+Walk-in,07.10.2026,Baby Diana Wipes 80pc,8,3.38,27.00,Ravi,Bank Transfer
+Dar Es Salaam Wholesale,07.10.2026,Napoleon Perfume 100ml,33,18.0,594.00,Ravi,Bank Transfer
+Karachi Bazaar Co,07.10.2026,Party Balloons 50pk,57,5.0,285.00,Fatima,Cash
+Riyadh General Store,07.10.2026,Baby Diana Wipes 80pc,9,3.38,30.38,Omar,Credit
+Lagos Imports Ltd,08 Oct 2026,Solo Luggage 24in,2,80.75,161.50,Ravi,Credit
+Al Noor Trading,08.10.2026,Easyclean Scrub Pad 6pk,120,2.5,300.00,Fatima,Cash
+Nairobi Mart,08.10.2026,Solo Luggage 24in,2,85.0,170.00,Fatima,Credit
+Dar Es Salaam Wholesale,08.10.2026,Stationery Gel Pen 10pk,52,3.0,156.00,Ravi,Cash
+Muscat Supplies,08.10.2026,Baby Diana Wipes 80pc,83,3.56,295.69,Fatima,Cash
+Kampala Traders,08.10.2026,Durasonic Earphones,80,11.5,920.00,Omar,Cash
+Riyadh General Store,08.10.2026,Timmy Dish Liquid 1L,54,4.04,218.02,Fatima,Credit
+Lagos Imports Ltd,08 Oct 2026,Kawashi Steel Pan 28cm,114,22.0,2508.00,Ravi,Bank Transfer
+Walk-in,10.10.2026,TIMMY DISH LIQUID 1L,99,4.04,399.71,Fatima,Cash
+Muscat Supplies,10.10.2026,Excel Power Extension 4way,7,14.0,98.00,Omar,Cash
+Riyadh General Store,10.10.2026,Napoleon Perfume 100ml,32,18.0,576.00,Fatima,Credit
+Lagos Imports Ltd,10.10.2026,Easyclean Scrub Pad 6pk,37,2.5,92.50,Omar,Cash
+Walk-in,10.10.2026,Napoleon Perfume 100ml,31,18.0,558.00,Ravi,Credit
+Nairobi Mart,10.10.2026,Timmy Dish Liquid 1L,6,4.25,25.50,Omar,Credit
+Nairobi Mart,10 Oct 2026,Feah Body Spray 200ml,142,9.5,1349.00,Ravi,Credit
+Karachi Bazaar Co,10.10.2026,Napoleon Perfume 100ml,5,18.0,90.00,Fatima,Credit
+Muscat Supplies,11.10.2026,Feah Body Spray 200ml,133,8.55,1137.15,Fatima,Cash
+Dar Es Salaam Wholesale,11.10.2026,Party Balloons 50pk,8,5.0,40.00,Fatima,Cash
+Dar Es Salaam Wholesale,11.10.2026,Durasonic Earphones,92,11.5,1058.00,Omar,Cash
+Riyadh General Store,11.10.2026,Lady Diana Hair Oil,120,6.0,720.00,Fatima,Credit
+Muscat Supplies,11.10.2026,Timmy Dish Liquid 1L,13,4.25,55.25,Ravi,Credit
+Walk-in,11 Oct 2026,BABY DIANA WIPES 80PC,62,3.75,232.50,Fatima,Credit
+Dar Es Salaam Wholesale,11.10.2026,Napoleon Perfume 100ml,72,18.0,1296.00,Ravi,Credit
+Nairobi Mart,11.10.2026,Lady Diana Hair Oil,62,5.4,334.80,Ravi,Credit
+Riyadh General Store,11.10.2026,Party Balloons 50pk,79,4.5,355.50,Omar,Cash
+Lagos Imports Ltd,12.10.2026,Napoleon Perfume 100ml,44,18.0,792.00,Fatima,Credit
+Al Noor Trading,12.10.2026,Napoleon Perfume 100ml,91,16.2,1474.20,Ravi,Credit
+Walk-in,12.10.2026,Solo Luggage 24in,4,80.75,323.00,Ravi,Credit
+Riyadh General Store,12 Oct 2026,Lady Diana Hair Oil,49,5.4,264.60,Fatima,Cash
+Dar Es Salaam Wholesale,12.10.2026,Easyclean Scrub Pad 6pk,32,2.5,80.00,Omar,Credit
+Al Noor Trading,12.10.2026,Party Balloons 50pk,101,4.75,479.75,Omar,Bank Transfer
+Walk-in,12.10.2026,Easyclean Scrub Pad 6pk,12,2.25,27.00,Fatima,Credit
+Kampala Traders,12.10.2026,Durasonic Earphones,62,11.5,713.00,Ravi,Bank Transfer
+Walk-in,12.10.2026,Lady Diana Hair Oil,106,6.0,636.00,Ravi,Credit
+Lagos Imports Ltd,12.10.2026,BABY DIANA WIPES 80PC,56,3.56,199.50,Omar,Bank Transfer
+Kampala Traders,12 Oct 2026,Excel Power Extension 4way,90,14.0,1260.00,Omar,Bank Transfer
+Riyadh General Store,12.10.2026,Lady Diana Hair Oil,60,6.0,360.00,Omar,Credit
+Lagos Imports Ltd,12.10.2026,Party Balloons 50pk,65,5.0,325.00,Ravi,Cash
+Riyadh General Store,12.10.2026,Durasonic Earphones,45,11.5,517.50,Fatima,Credit
+Muscat Supplies,13.10.2026,Feah Body Spray 200ml,41,9.5,389.50,Fatima,Bank Transfer
+Nairobi Mart,13.10.2026,Napoleon Perfume 100ml,12,18.0,216.00,Omar,Bank Transfer
+Nairobi Mart,13.10.2026,Party Balloons 50pk,44,5.0,220.00,Omar,Cash
+Riyadh General Store,13 Oct 2026,Solo Luggage 24in,9,85.0,765.00,Fatima,Cash
+Dar Es Salaam Wholesale,13.10.2026,Lady Diana Hair Oil,41,5.4,221.40,Omar,Credit
+Lagos Imports Ltd,13.10.2026,Solo Luggage 24in,6,76.5,459.00,Omar,Cash
+Karachi Bazaar Co,13.10.2026,Durasonic Earphones,63,11.5,724.50,Ravi,Bank Transfer
+Nairobi Mart,13.10.2026,Lady Diana Hair Oil,100,5.4,540.00,Ravi,Cash
+Karachi Bazaar Co,13.10.2026,PARTY BALLOONS 50PK,56,5.0,280.00,Ravi,Cash
+Karachi Bazaar Co,13.10.2026,Excel Power Extension 4way,5,14.0,70.00,Ravi,Credit
+Dar Es Salaam Wholesale,13 Oct 2026,Solo Luggage 24in,7,80.75,565.25,Omar,Cash
+Al Noor Trading,13.10.2026,Timmy Dish Liquid 1L,25,3.83,95.62,Ravi,Cash
+Lagos Imports Ltd,14.10.2026,Baby Diana Wipes 80pc,111,3.75,416.25,Omar,Cash
+Kampala Traders,14.10.2026,Lady Diana Hair Oil,-4,5.7,-22.80,Ravi,Refund
+Riyadh General Store,14.10.2026,Lady Diana Hair Oil,55,6.0,330.00,Omar,Credit
+Kampala Traders,14.10.2026,Lady Diana Hair Oil,36,5.7,205.20,Fatima,Credit
+Karachi Bazaar Co,14.10.2026,Durasonic Earphones,7,11.5,80.50,Fatima,Credit
+Kampala Traders,14 Oct 2026,Lady Diana Hair Oil,115,6.0,690.00,Ravi,Credit
+Al Noor Trading,14.10.2026,Stationery Gel Pen 10pk,10,2.85,28.50,Omar,Cash
+Lagos Imports Ltd,14.10.2026,Easyclean Scrub Pad 6pk,111,2.5,277.50,Fatima,Cash
+Muscat Supplies,14.10.2026,Timmy Dish Liquid 1L,102,4.25,433.50,Omar,Bank Transfer
+Kampala Traders,14.10.2026,LADY DIANA HAIR OIL,5,5.7,28.50,Fatima,Credit
+Nairobi Mart,14.10.2026,Timmy Dish Liquid 1L,53,3.83,202.73,Ravi,Credit
+Muscat Supplies,14.10.2026,Durasonic Earphones,95,10.92,1037.88,Fatima,Cash
+Riyadh General Store,15 Oct 2026,Napoleon Perfume 100ml,88,18.0,1584.00,Ravi,Credit
+Al Noor Trading,15.10.2026,Baby Diana Wipes 80pc,79,3.38,266.62,Omar,Cash
+Walk-in,15.10.2026,Party Balloons 50pk,115,5.0,575.00,Fatima,Cash
+Muscat Supplies,15.10.2026,Feah Body Spray 200ml,17,9.5,161.50,Ravi,Cash
+Dar Es Salaam Wholesale,15.10.2026,Easyclean Scrub Pad 6pk,14,2.5,35.00,Omar,Cash
+Dar Es Salaam Wholesale,15.10.2026,Timmy Dish Liquid 1L,61,4.25,259.25,Ravi,Cash
+Riyadh General Store,15.10.2026,Party Balloons 50pk,86,4.5,387.00,Omar,Bank Transfer
+Dar Es Salaam Wholesale,15 Oct 2026,Party Balloons 50pk,68,4.75,323.00,Fatima,Credit
+Lagos Imports Ltd,15.10.2026,Timmy Dish Liquid 1L,82,4.25,348.50,Omar,Credit
+Muscat Supplies,15.10.2026,Kawashi Steel Pan 28cm,18,22.0,396.00,Ravi,Credit
+Riyadh General Store,15.10.2026,EASYCLEAN SCRUB PAD 6PK,29,2.5,72.50,Fatima,Credit
+Lagos Imports Ltd,15.10.2026,Timmy Dish Liquid 1L,14,3.83,53.55,Omar,Credit
+Al Noor Trading,15.10.2026,Party Balloons 50pk,43,5.0,215.00,Omar,Bank Transfer
+Muscat Supplies,17.10.2026,Timmy Dish Liquid 1L,24,4.25,102.00,Omar,Cash
+Nairobi Mart,17 Oct 2026,Excel Power Extension 4way,103,13.3,1369.90,Fatima,Credit
+Karachi Bazaar Co,17.10.2026,Feah Body Spray 200ml,75,9.5,712.50,Ravi,Credit
+Walk-in,17.10.2026,Stationery Gel Pen 10pk,15,3.0,45.00,Fatima,Cash
+Walk-in,17.10.2026,Lady Diana Hair Oil,87,5.7,495.90,Ravi,Bank Transfer
+Riyadh General Store,17.10.2026,Napoleon Perfume 100ml,89,18.0,1602.00,Ravi,Bank Transfer
+Dar Es Salaam Wholesale,17.10.2026,Easyclean Scrub Pad 6pk,24,2.5,60.00,Ravi,Cash
+Walk-in,17.10.2026,Excel Power Extension 4way,96,14.0,1344.00,Ravi,Credit
+Dar Es Salaam Wholesale,17 Oct 2026,Feah Body Spray 200ml,53,9.03,478.33,Ravi,Credit
+Karachi Bazaar Co,17.10.2026,Party Balloons 50pk,94,4.75,446.50,Fatima,Credit
+Karachi Bazaar Co,17.10.2026,PARTY BALLOONS 50PK,106,5.0,530.00,Omar,Credit
+Al Noor Trading,17.10.2026,Solo Luggage 24in,7,85.0,595.00,Fatima,Bank Transfer
+Riyadh General Store,17.10.2026,Solo Luggage 24in,10,85.0,850.00,Ravi,Cash
+Walk-in,17.10.2026,Lady Diana Hair Oil,47,6.0,282.00,Fatima,Cash
+Riyadh General Store,17.10.2026,Easyclean Scrub Pad 6pk,83,2.5,207.50,Fatima,Bank Transfer
+Al Noor Trading,18 Oct 2026,Easyclean Scrub Pad 6pk,111,2.25,249.75,Omar,Bank Transfer
+Riyadh General Store,18.10.2026,Feah Body Spray 200ml,-2,8.55,-17.10,Fatima,Refund
+Nairobi Mart,18.10.2026,Durasonic Earphones,15,11.5,172.50,Omar,Cash
+Riyadh General Store,18.10.2026,Feah Body Spray 200ml,81,8.55,692.55,Ravi,Credit
+Al Noor Trading,18.10.2026,Baby Diana Wipes 80pc,118,3.75,442.50,Fatima,Cash
+Muscat Supplies,18.10.2026,Lady Diana Hair Oil,102,6.0,612.00,Fatima,Cash
+Lagos Imports Ltd,18.10.2026,Easyclean Scrub Pad 6pk,23,2.38,54.62,Ravi,Credit
+Riyadh General Store,18 Oct 2026,Feah Body Spray 200ml,128,9.03,1155.20,Ravi,Credit
+Karachi Bazaar Co,18.10.2026,KAWASHI STEEL PAN 28CM,107,19.8,2118.60,Ravi,Bank Transfer
+Kampala Traders,18.10.2026,Durasonic Earphones,69,10.35,714.15,Fatima,Credit
+Dar Es Salaam Wholesale,18.10.2026,Party Balloons 50pk,78,4.75,370.50,Fatima,Bank Transfer
+Nairobi Mart,18.10.2026,Kawashi Steel Pan 28cm,44,20.9,919.60,Ravi,Bank Transfer
+Nairobi Mart,18.10.2026,Napoleon Perfume 100ml,41,17.1,701.10,Fatima,Credit
+Nairobi Mart,18.10.2026,Feah Body Spray 200ml,84,9.5,798.00,Fatima,Cash
+Karachi Bazaar Co,18 Oct 2026,Timmy Dish Liquid 1L,28,3.83,107.10,Ravi,Cash
+Kampala Traders,18.10.2026,Napoleon Perfume 100ml,21,16.2,340.20,Omar,Credit
+Lagos Imports Ltd,18.10.2026,Lady Diana Hair Oil,96,5.4,518.40,Ravi,Bank Transfer
+Walk-in,19.10.2026,Excel Power Extension 4way,13,12.6,163.80,Ravi,Credit
+Riyadh General Store,19.10.2026,Feah Body Spray 200ml,137,9.03,1236.42,Ravi,Bank Transfer
+Kampala Traders,19.10.2026,Easyclean Scrub Pad 6pk,75,2.5,187.50,Omar,Cash
+Lagos Imports Ltd,19.10.2026,Napoleon Perfume 100ml,58,18.0,"1,044.00",Ravi,Credit
+Kampala Traders,19 Oct 2026,LADY DIANA HAIR OIL,11,6.0,66.00,Omar,Credit
+Nairobi Mart,19.10.2026,Easyclean Scrub Pad 6pk,7,2.25,15.75,Fatima,Credit
+Dar Es Salaam Wholesale,19.10.2026,Baby Diana Wipes 80pc,13,3.75,48.75,Ravi,Credit
+Nairobi Mart,19.10.2026,Lady Diana Hair Oil,104,6.0,624.00,Fatima,Bank Transfer
+Karachi Bazaar Co,19.10.2026,Lady Diana Hair Oil,112,6.0,672.00,Omar,Credit
+Karachi Bazaar Co,19.10.2026,Feah Body Spray 200ml,65,9.03,586.62,Omar,Cash
+Lagos Imports Ltd,19.10.2026,Baby Diana Wipes 80pc,83,3.75,311.25,Fatima,Cash
+Walk-in,19 Oct 2026,Solo Luggage 24in,3,76.5,229.50,Omar,Cash
+Riyadh General Store,19.10.2026,Solo Luggage 24in,1,76.5,76.50,Ravi,Credit
+Muscat Supplies,20.10.2026,Feah Body Spray 200ml,161,9.5,1529.50,Ravi,Bank Transfer
+Al Noor Trading,20.10.2026,Kawashi Steel Pan 28cm,10,22.0,220.00,Fatima,Bank Transfer
+Al Noor Trading,20.10.2026,Lady Diana Hair Oil,96,5.7,547.20,Omar,Bank Transfer
+Karachi Bazaar Co,20.10.2026,Party Balloons 50pk,64,4.75,304.00,Omar,Credit
+Riyadh General Store,20.10.2026,FEAH BODY SPRAY 200ML,80,8.55,684.00,Fatima,Credit
+Riyadh General Store,20 Oct 2026,Stationery Gel Pen 10pk,89,3.0,267.00,Fatima,Credit
+Riyadh General Store,20.10.2026,Excel Power Extension 4way,105,14.0,1470.00,Fatima,Credit
+Dar Es Salaam Wholesale,20.10.2026,Solo Luggage 24in,7,76.5,535.50,Omar,Bank Transfer
+Karachi Bazaar Co,21.10.2026,Solo Luggage 24in,10,80.75,807.50,Fatima,Cash
+Riyadh General Store,21.10.2026,Excel Power Extension 4way,62,14.0,868.00,Ravi,Credit
+Walk-in,21.10.2026,Durasonic Earphones,82,11.5,943.00,Fatima,Bank Transfer
+Lagos Imports Ltd,21.10.2026,Party Balloons 50pk,47,5.0,235.00,Ravi,Bank Transfer
+Dar Es Salaam Wholesale,21 Oct 2026,Durasonic Earphones,118,10.92,"1,289.15",Fatima,Cash
+Kampala Traders,21.10.2026,Easyclean Scrub Pad 6pk,39,2.5,97.50,Fatima,Cash
+Dar Es Salaam Wholesale,21.10.2026,Excel Power Extension 4way,28,13.3,372.40,Ravi,Bank Transfer
+Riyadh General Store,21.10.2026,Excel Power Extension 4way,18,14.0,252.00,Omar,Bank Transfer
+Walk-in,22.10.2026,Stationery Gel Pen 10pk,13,2.7,35.10,Ravi,Bank Transfer
+Riyadh General Store,22.10.2026,STATIONERY GEL PEN 10PK,61,3.0,183.00,Fatima,Bank Transfer
+Dar Es Salaam Wholesale,22.10.2026,Lady Diana Hair Oil,22,6.0,132.00,Ravi,Credit
+Dar Es Salaam Wholesale,22 Oct 2026,Kawashi Steel Pan 28cm,83,22.0,1826.00,Ravi,Credit
+Al Noor Trading,22.10.2026,Napoleon Perfume 100ml,91,17.1,1556.10,Ravi,Credit
+Walk-in,22.10.2026,Stationery Gel Pen 10pk,28,2.85,79.80,Ravi,Cash
+Lagos Imports Ltd,22.10.2026,Party Balloons 50pk,40,5.0,200.00,Omar,Cash
+Kampala Traders,22.10.2026,Timmy Dish Liquid 1L,72,4.25,306.00,Fatima,Bank Transfer
+Lagos Imports Ltd,22.10.2026,Excel Power Extension 4way,52,13.3,691.60,Fatima,Credit
+Kampala Traders,22.10.2026,Solo Luggage 24in,1,85.0,85.00,Ravi,Bank Transfer
+Al Noor Trading,22 Oct 2026,Easyclean Scrub Pad 6pk,107,2.5,267.50,Fatima,Credit
+Riyadh General Store,22.10.2026,Lady Diana Hair Oil,35,6.0,210.00,Ravi,Cash
+Muscat Supplies,22.10.2026,Easyclean Scrub Pad 6pk,20,2.5,50.00,Omar,Cash
+Karachi Bazaar Co,22.10.2026,Napoleon Perfume 100ml,9,16.2,145.80,Fatima,Cash
+Walk-in,24.10.2026,STATIONERY GEL PEN 10PK,33,3.0,99.00,Fatima,Bank Transfer
+Lagos Imports Ltd,24.10.2026,Easyclean Scrub Pad 6pk,116,2.5,290.00,Fatima,Credit
+Karachi Bazaar Co,24.10.2026,Party Balloons 50pk,80,5.0,400.00,Fatima,Cash
+Karachi Bazaar Co,24 Oct 2026,Timmy Dish Liquid 1L,43,4.25,182.75,Omar,Bank Transfer
+Dar Es Salaam Wholesale,24.10.2026,Excel Power Extension 4way,87,14.0,"1,218.00",Ravi,Cash
+Lagos Imports Ltd,24.10.2026,Easyclean Scrub Pad 6pk,57,2.38,135.38,Fatima,Credit
+Kampala Traders,24.10.2026,Lady Diana Hair Oil,13,6.0,78.00,Ravi,Cash
+Riyadh General Store,24.10.2026,Timmy Dish Liquid 1L,96,4.25,408.00,Ravi,Credit
+Karachi Bazaar Co,24.10.2026,Kawashi Steel Pan 28cm,20,22.0,440.00,Ravi,Credit
+Walk-in,24.10.2026,Baby Diana Wipes 80pc,8,3.75,30.00,Omar,Credit
+Karachi Bazaar Co,24 Oct 2026,Party Balloons 50pk,71,5.0,355.00,Ravi,Credit
+Karachi Bazaar Co,24.10.2026,Excel Power Extension 4way,64,12.6,806.40,Ravi,Credit
+Muscat Supplies,25.10.2026,Kawashi Steel Pan 28cm,108,20.9,2257.20,Fatima,Cash
+Muscat Supplies,25.10.2026,PARTY BALLOONS 50PK,74,5.0,370.00,Omar,Cash
+Lagos Imports Ltd,25.10.2026,Feah Body Spray 200ml,176,9.5,1672.00,Fatima,Cash
+Muscat Supplies,25.10.2026,Party Balloons 50pk,103,4.5,463.50,Ravi,Credit
+Riyadh General Store,25.10.2026,Stationery Gel Pen 10pk,120,2.7,324.00,Ravi,Credit
+Karachi Bazaar Co,25 Oct 2026,Solo Luggage 24in,9,85.0,765.00,Omar,Bank Transfer
+Walk-in,25.10.2026,Napoleon Perfume 100ml,73,18.0,1314.00,Omar,Credit
+Karachi Bazaar Co,25.10.2026,Napoleon Perfume 100ml,79,18.0,1422.00,Fatima,Credit
+Al Noor Trading,25.10.2026,Napoleon Perfume 100ml,58,16.2,939.60,Fatima,Cash
+Nairobi Mart,26.10.2026,Solo Luggage 24in,-2,80.75,-161.50,Fatima,Refund
+Dar Es Salaam Wholesale,26.10.2026,Baby Diana Wipes 80pc,70,3.56,249.38,Fatima,Bank Transfer
+Nairobi Mart,26.10.2026,Excel Power Extension 4way,78,14.0,1092.00,Ravi,Credit
+Lagos Imports Ltd,26 Oct 2026,Solo Luggage 24in,4,85.0,340.00,Fatima,Cash
+Dar Es Salaam Wholesale,26.10.2026,Lady Diana Hair Oil,45,6.0,270.00,Omar,Cash
+Walk-in,26.10.2026,TIMMY DISH LIQUID 1L,102,4.25,433.50,Omar,Credit
+Riyadh General Store,26.10.2026,Timmy Dish Liquid 1L,45,4.25,191.25,Fatima,Cash
+Dar Es Salaam Wholesale,26.10.2026,Stationery Gel Pen 10pk,12,3.0,36.00,Fatima,Cash
+Nairobi Mart,26.10.2026,Solo Luggage 24in,10,80.75,807.50,Omar,Credit
+Riyadh General Store,26.10.2026,Baby Diana Wipes 80pc,64,3.75,240.00,Fatima,Credit
+Karachi Bazaar Co,27 Oct 2026,Timmy Dish Liquid 1L,82,3.83,313.65,Ravi,Bank Transfer
+Walk-in,27.10.2026,Stationery Gel Pen 10pk,47,2.85,133.95,Fatima,Cash
+Walk-in,27.10.2026,Stationery Gel Pen 10pk,-8,2.85,-22.80,Fatima,Refund
+Al Noor Trading,27.10.2026,Easyclean Scrub Pad 6pk,10,2.5,25.00,Omar,Credit
+Kampala Traders,27.10.2026,Napoleon Perfume 100ml,45,18.0,810.00,Fatima,Credit
+Walk-in,27.10.2026,Durasonic Earphones,52,11.5,598.00,Ravi,Bank Transfer
+Riyadh General Store,27.10.2026,Kawashi Steel Pan 28cm,32,19.8,633.60,Omar,Cash
+Dar Es Salaam Wholesale,27 Oct 2026,Feah Body Spray 200ml,70,9.03,631.75,Ravi,Bank Transfer
+Kampala Traders,27.10.2026,EASYCLEAN SCRUB PAD 6PK,6,2.5,15.00,Omar,Credit
+Riyadh General Store,27.10.2026,Solo Luggage 24in,6,80.75,484.50,Ravi,Cash
+Walk-in,27.10.2026,Durasonic Earphones,11,10.35,113.85,Omar,Credit
+Walk-in,27.10.2026,Timmy Dish Liquid 1L,30,3.83,114.75,Omar,Cash
+Walk-in,27.10.2026,Feah Body Spray 200ml,27,9.03,243.68,Omar,Cash
+Lagos Imports Ltd,27.10.2026,Excel Power Extension 4way,75,14.0,1050.00,Ravi,Cash
+Muscat Supplies,27 Oct 2026,Easyclean Scrub Pad 6pk,62,2.25,139.50,Fatima,Credit
+Karachi Bazaar Co,27.10.2026,Party Balloons 50pk,83,5.0,415.00,Ravi,Cash
+Nairobi Mart,28.10.2026,Party Balloons 50pk,105,4.5,472.50,Omar,Cash
+Dar Es Salaam Wholesale,28.10.2026,Napoleon Perfume 100ml,44,18.0,792.00,Ravi,Bank Transfer
+Muscat Supplies,28.10.2026,Baby Diana Wipes 80pc,95,3.38,320.62,Ravi,Cash
+Walk-in,28.10.2026,Napoleon Perfume 100ml,48,16.2,777.60,Fatima,Credit
+Lagos Imports Ltd,28.10.2026,Feah Body Spray 200ml,89,9.5,845.50,Omar,Cash
+Walk-in,28 Oct 2026,NAPOLEON PERFUME 100ML,66,18.0,1188.00,Ravi,Credit
+Al Noor Trading,28.10.2026,Stationery Gel Pen 10pk,19,3.0,57.00,Ravi,Cash
+Kampala Traders,28.10.2026,Excel Power Extension 4way,58,14.0,812.00,Fatima,Credit
+Dar Es Salaam Wholesale,28.10.2026,Durasonic Earphones,69,10.35,714.15,Fatima,Cash
+Nairobi Mart,28.10.2026,Stationery Gel Pen 10pk,22,2.7,59.40,Fatima,Credit
+Walk-in,28.10.2026,Excel Power Extension 4way,89,13.3,1183.70,Omar,Cash
+Al Noor Trading,28.10.2026,Durasonic Earphones,23,11.5,264.50,Ravi,Credit
+Riyadh General Store,29 Oct 2026,Feah Body Spray 200ml,29,9.03,261.73,Omar,Cash
+Nairobi Mart,29.10.2026,Party Balloons 50pk,120,4.5,540.00,Ravi,Credit
+Nairobi Mart,29.10.2026,Stationery Gel Pen 10pk,80,3.0,240.00,Omar,Cash
+Riyadh General Store,29.10.2026,Timmy Dish Liquid 1L,63,3.83,240.98,Ravi,Credit
+Nairobi Mart,29.10.2026,Stationery Gel Pen 10pk,66,3.0,198.00,Fatima,Credit
+Kampala Traders,29.10.2026,Lady Diana Hair Oil,78,5.4,421.20,Ravi,Cash
+Muscat Supplies,29.10.2026,BABY DIANA WIPES 80PC,49,3.38,165.38,Omar,Bank Transfer
+Dar Es Salaam Wholesale,29 Oct 2026,Solo Luggage 24in,5,85.0,425.00,Omar,Bank Transfer
+Muscat Supplies,29.10.2026,Excel Power Extension 4way,103,14.0,1442.00,Ravi,Cash
+Muscat Supplies,29.10.2026,Kawashi Steel Pan 28cm,40,19.8,792.00,Fatima,Credit
+Dar Es Salaam Wholesale,29.10.2026,Excel Power Extension 4way,91,14.0,1274.00,Ravi,Credit
+Lagos Imports Ltd,29.10.2026,Solo Luggage 24in,5,85.0,425.00,Ravi,Credit
+Dar Es Salaam Wholesale,29.10.2026,Solo Luggage 24in,2,85.0,170.00,Fatima,Bank Transfer
+Riyadh General Store,31.10.2026,Solo Luggage 24in,10,85.0,850.00,Omar,Bank Transfer
+Dar Es Salaam Wholesale,31 Oct 2026,Timmy Dish Liquid 1L,113,3.83,432.23,Fatima,Bank Transfer
+Dar Es Salaam Wholesale,31.10.2026,Timmy Dish Liquid 1L,9,4.04,36.34,Omar,Credit
+Karachi Bazaar Co,31.10.2026,Kawashi Steel Pan 28cm,73,22.0,1606.00,Omar,Cash
+Lagos Imports Ltd,31.10.2026,Solo Luggage 24in,5,85.0,425.00,Omar,Credit
+Dar Es Salaam Wholesale,31.10.2026,Timmy Dish Liquid 1L,57,4.04,230.14,Ravi,Credit
+Al Noor Trading,31.10.2026,PARTY BALLOONS 50PK,103,5.0,515.00,Omar,Credit
+Al Noor Trading,31.10.2026,Stationery Gel Pen 10pk,116,3.0,348.00,Omar,Cash
+Walk-in,31 Oct 2026,Baby Diana Wipes 80pc,87,3.38,293.62,Ravi,Cash
+Muscat Supplies,01.11.2026,Solo Luggage 24in,7,76.5,535.50,Fatima,Cash
+Nairobi Mart,01.11.2026,Party Balloons 50pk,42,5.0,210.00,Omar,Credit
+Lagos Imports Ltd,01.11.2026,Stationery Gel Pen 10pk,35,3.0,105.00,Ravi,Cash
+Muscat Supplies,01.11.2026,Solo Luggage 24in,4,80.75,323.00,Omar,Bank Transfer
+Dar Es Salaam Wholesale,01.11.2026,Lady Diana Hair Oil,47,6.0,282.00,Fatima,Bank Transfer
+Riyadh General Store,01.11.2026,Stationery Gel Pen 10pk,28,3.0,84.00,Omar,Bank Transfer
+Kampala Traders,01 Nov 2026,Party Balloons 50pk,119,4.75,565.25,Omar,Credit
+Lagos Imports Ltd,01.11.2026,Excel Power Extension 4way,16,13.3,212.80,Fatima,Credit
+Nairobi Mart,01.11.2026,Timmy Dish Liquid 1L,66,4.25,280.50,Ravi,Cash
+Muscat Supplies,01.11.2026,Solo Luggage 24in,10,85.0,850.00,Omar,Bank Transfer
+Karachi Bazaar Co,01.11.2026,NAPOLEON PERFUME 100ML,91,18.0,1638.00,Omar,Credit
+Karachi Bazaar Co,02.11.2026,Napoleon Perfume 100ml,73,18.0,"1,314.00",Fatima,Bank Transfer
+Kampala Traders,02.11.2026,Baby Diana Wipes 80pc,21,3.38,70.88,Fatima,Cash
+Dar Es Salaam Wholesale,02 Nov 2026,Napoleon Perfume 100ml,12,16.2,194.40,Omar,Bank Transfer
+Walk-in,02.11.2026,Lady Diana Hair Oil,12,5.4,64.80,Fatima,Credit
+Lagos Imports Ltd,02.11.2026,Baby Diana Wipes 80pc,72,3.75,270.00,Ravi,Credit
+Lagos Imports Ltd,02.11.2026,Kawashi Steel Pan 28cm,92,19.8,1821.60,Ravi,Credit
+Walk-in,02.11.2026,Stationery Gel Pen 10pk,75,2.85,213.75,Ravi,Credit
+Riyadh General Store,02.11.2026,Baby Diana Wipes 80pc,24,3.56,85.50,Ravi,Cash
+Nairobi Mart,02.11.2026,Easyclean Scrub Pad 6pk,61,2.5,152.50,Ravi,Credit
+Dar Es Salaam Wholesale,02 Nov 2026,Baby Diana Wipes 80pc,16,3.38,54.00,Omar,Cash
+Riyadh General Store,03.11.2026,Lady Diana Hair Oil,10,5.7,57.00,Omar,Cash
+Kampala Traders,03.11.2026,Lady Diana Hair Oil,27,5.4,145.80,Ravi,Credit
+Al Noor Trading,03.11.2026,TIMMY DISH LIQUID 1L,98,4.25,416.50,Ravi,Cash
+Karachi Bazaar Co,03.11.2026,Party Balloons 50pk,89,4.5,400.50,Omar,Bank Transfer
+Kampala Traders,03.11.2026,Durasonic Earphones,62,10.92,677.35,Ravi,Cash
+Kampala Traders,03.11.2026,Solo Luggage 24in,3,85.0,255.00,Omar,Bank Transfer
+Dar Es Salaam Wholesale,03 Nov 2026,Easyclean Scrub Pad 6pk,12,2.5,30.00,Fatima,Cash
+Nairobi Mart,03.11.2026,Durasonic Earphones,37,11.5,425.50,Omar,Credit
+Kampala Traders,04.11.2026,Baby Diana Wipes 80pc,91,3.38,307.12,Omar,Credit
+Nairobi Mart,04.11.2026,Durasonic Earphones,-4,11.5,-46.00,Ravi,Refund
+Karachi Bazaar Co,04.11.2026,Solo Luggage 24in,1,76.5,76.50,Fatima,Cash
+Riyadh General Store,04.11.2026,Easyclean Scrub Pad 6pk,68,2.5,170.00,Fatima,Cash
+Riyadh General Store,04.11.2026,Stationery Gel Pen 10pk,78,3.0,234.00,Fatima,Credit
+Muscat Supplies,04 Nov 2026,Feah Body Spray 200ml,40,8.55,342.00,Omar,Credit
+Walk-in,04.11.2026,Durasonic Earphones,61,11.5,701.50,Fatima,Credit
+Nairobi Mart,04.11.2026,NAPOLEON PERFUME 100ML,91,18.0,1638.00,Omar,Cash
+Al Noor Trading,04.11.2026,Kawashi Steel Pan 28cm,13,22.0,286.00,Ravi,Cash
+Al Noor Trading,04.11.2026,Feah Body Spray 200ml,198,9.03,1786.95,Omar,Credit
+Nairobi Mart,04.11.2026,Excel Power Extension 4way,24,14.0,336.00,Ravi,Cash
+Nairobi Mart,04.11.2026,Durasonic Earphones,110,11.5,1265.00,Fatima,Cash
+Nairobi Mart,04 Nov 2026,Solo Luggage 24in,3,76.5,229.50,Ravi,Cash
+Muscat Supplies,05.11.2026,Easyclean Scrub Pad 6pk,88,2.5,220.00,Omar,Bank Transfer
+Nairobi Mart,05.11.2026,Stationery Gel Pen 10pk,65,3.0,195.00,Ravi,Bank Transfer
+Dar Es Salaam Wholesale,05.11.2026,Excel Power Extension 4way,70,13.3,931.00,Omar,Cash
+Kampala Traders,05.11.2026,Easyclean Scrub Pad 6pk,46,2.5,115.00,Ravi,Cash
+Al Noor Trading,05.11.2026,Lady Diana Hair Oil,73,6.0,438.00,Fatima,Bank Transfer
+Dar Es Salaam Wholesale,05.11.2026,Kawashi Steel Pan 28cm,29,22.0,638.00,Ravi,Credit
+Muscat Supplies,05 Nov 2026,Baby Diana Wipes 80pc,31,3.75,116.25,Omar,Cash
+Walk-in,05.11.2026,KAWASHI STEEL PAN 28CM,107,19.8,2118.60,Ravi,Credit
+Al Noor Trading,05.11.2026,Durasonic Earphones,91,10.35,941.85,Fatima,Cash
+Dar Es Salaam Wholesale,05.11.2026,Excel Power Extension 4way,87,14.0,1218.00,Ravi,Bank Transfer
+Muscat Supplies,05.11.2026,Timmy Dish Liquid 1L,54,4.25,229.50,Ravi,Credit
+Walk-in,05.11.2026,Easyclean Scrub Pad 6pk,57,2.38,135.38,Omar,Credit
+Dar Es Salaam Wholesale,05.11.2026,Kawashi Steel Pan 28cm,43,22.0,946.00,Ravi,Cash
+Dar Es Salaam Wholesale,05 Nov 2026,Solo Luggage 24in,3,76.5,229.50,Omar,Credit
+Kampala Traders,05.11.2026,Excel Power Extension 4way,94,13.3,1250.20,Ravi,Credit
+Kampala Traders,05.11.2026,Stationery Gel Pen 10pk,82,3.0,246.00,Omar,Credit
+Riyadh General Store,07.11.2026,Kawashi Steel Pan 28cm,69,20.9,1442.10,Fatima,Cash
+Karachi Bazaar Co,07.11.2026,Party Balloons 50pk,34,5.0,170.00,Omar,Cash
+Dar Es Salaam Wholesale,07.11.2026,Napoleon Perfume 100ml,86,16.2,1393.20,Omar,Cash
+Al Noor Trading,07.11.2026,Party Balloons 50pk,12,4.5,54.00,Fatima,Cash
+Nairobi Mart,07 Nov 2026,DURASONIC EARPHONES,10,10.35,103.50,Ravi,Credit
+Kampala Traders,07.11.2026,Feah Body Spray 200ml,69,8.55,589.95,Ravi,Bank Transfer
+Nairobi Mart,07.11.2026,Timmy Dish Liquid 1L,30,4.25,127.50,Fatima,Cash
+Dar Es Salaam Wholesale,07.11.2026,Napoleon Perfume 100ml,111,18.0,1998.00,Fatima,Credit
+Karachi Bazaar Co,07.11.2026,Stationery Gel Pen 10pk,74,2.85,210.90,Ravi,Credit
+Muscat Supplies,07.11.2026,Party Balloons 50pk,92,5.0,460.00,Ravi,Cash
+Dar Es Salaam Wholesale,07.11.2026,Stationery Gel Pen 10pk,87,2.85,247.95,Ravi,Credit
+Karachi Bazaar Co,07 Nov 2026,Stationery Gel Pen 10pk,106,3.0,318.00,Omar,Credit
+Kampala Traders,07.11.2026,Party Balloons 50pk,11,5.0,55.00,Ravi,Credit
+Nairobi Mart,08.11.2026,Lady Diana Hair Oil,72,6.0,432.00,Ravi,Credit
+Lagos Imports Ltd,08.11.2026,Party Balloons 50pk,114,5.0,570.00,Ravi,Cash
+Kampala Traders,08.11.2026,Feah Body Spray 200ml,134,8.55,1145.70,Omar,Cash
+Walk-in,08.11.2026,Feah Body Spray 200ml,132,9.5,1254.00,Fatima,Bank Transfer
+Karachi Bazaar Co,08.11.2026,FEAH BODY SPRAY 200ML,126,9.03,1137.15,Omar,Cash
+Riyadh General Store,08 Nov 2026,Napoleon Perfume 100ml,72,18.0,1296.00,Fatima,Bank Transfer
+Kampala Traders,08.11.2026,Durasonic Earphones,15,11.5,172.50,Ravi,Cash
+Muscat Supplies,08.11.2026,Napoleon Perfume 100ml,36,18.0,648.00,Omar,Cash
+Dar Es Salaam Wholesale,09.11.2026,Stationery Gel Pen 10pk,26,3.0,78.00,Omar,Cash
+Lagos Imports Ltd,09.11.2026,Excel Power Extension 4way,-8,14.0,-112.00,Fatima,Refund
+Al Noor Trading,09.11.2026,Durasonic Earphones,18,10.92,196.65,Fatima,Cash
+Kampala Traders,09.11.2026,Excel Power Extension 4way,75,13.3,997.50,Ravi,Credit
+Dar Es Salaam Wholesale,09 Nov 2026,Party Balloons 50pk,39,4.75,185.25,Omar,Credit
+Riyadh General Store,09.11.2026,Napoleon Perfume 100ml,81,17.1,1385.10,Omar,Cash
+Riyadh General Store,09.11.2026,Kawashi Steel Pan 28cm,112,22.0,2464.00,Ravi,Credit
+Lagos Imports Ltd,09.11.2026,Stationery Gel Pen 10pk,49,3.0,147.00,Omar,Cash
+Lagos Imports Ltd,09.11.2026,Excel Power Extension 4way,54,14.0,756.00,Ravi,Credit
+Kampala Traders,09.11.2026,SOLO LUGGAGE 24IN,10,85.0,850.00,Ravi,Credit
+Kampala Traders,09.11.2026,Kawashi Steel Pan 28cm,80,22.0,1760.00,Ravi,Cash
+Riyadh General Store,09 Nov 2026,Party Balloons 50pk,9,5.0,45.00,Fatima,Cash
+Walk-in,09.11.2026,Feah Body Spray 200ml,27,9.5,256.50,Fatima,Credit
+Dar Es Salaam Wholesale,09.11.2026,Feah Body Spray 200ml,66,9.5,627.00,Fatima,Bank Transfer
+Lagos Imports Ltd,09.11.2026,Party Balloons 50pk,105,5.0,525.00,Ravi,Credit
+Lagos Imports Ltd,10.11.2026,Durasonic Earphones,10,10.92,109.25,Fatima,Bank Transfer
+Kampala Traders,10.11.2026,Timmy Dish Liquid 1L,13,4.25,55.25,Omar,Bank Transfer
+Muscat Supplies,10.11.2026,Timmy Dish Liquid 1L,39,4.25,165.75,Ravi,Cash
+Kampala Traders,10 Nov 2026,Napoleon Perfume 100ml,71,18.0,1278.00,Omar,Credit
+Walk-in,10.11.2026,Solo Luggage 24in,7,85.0,595.00,Ravi,Credit
+Muscat Supplies,10.11.2026,Lady Diana Hair Oil,103,5.4,556.20,Fatima,Credit
+Muscat Supplies,10.11.2026,Stationery Gel Pen 10pk,14,3.0,42.00,Fatima,Credit
+Kampala Traders,10.11.2026,DURASONIC EARPHONES,24,11.5,276.00,Omar,Bank Transfer
+Al Noor Trading,10.11.2026,Excel Power Extension 4way,18,14.0,252.00,Fatima,Bank Transfer
+Lagos Imports Ltd,10.11.2026,Baby Diana Wipes 80pc,51,3.75,191.25,Omar,Credit
+Dar Es Salaam Wholesale,10 Nov 2026,Lady Diana Hair Oil,28,5.7,159.60,Fatima,Credit
+Lagos Imports Ltd,10.11.2026,Easyclean Scrub Pad 6pk,70,2.38,166.25,Omar,Cash
+Lagos Imports Ltd,10.11.2026,Lady Diana Hair Oil,50,5.4,270.00,Fatima,Credit
+Kampala Traders,10.11.2026,Napoleon Perfume 100ml,105,18.0,1890.00,Omar,Cash
+Muscat Supplies,11.11.2026,Party Balloons 50pk,43,5.0,215.00,Fatima,Credit
+Dar Es Salaam Wholesale,11.11.2026,Solo Luggage 24in,2,80.75,161.50,Ravi,Credit
+Nairobi Mart,11.11.2026,Feah Body Spray 200ml,192,9.03,"1,732.80",Ravi,Cash
+Karachi Bazaar Co,11 Nov 2026,Kawashi Steel Pan 28cm,80,19.8,1584.00,Omar,Credit
+Lagos Imports Ltd,11.11.2026,Solo Luggage 24in,7,85.0,595.00,Ravi,Credit
+Riyadh General Store,11.11.2026,Napoleon Perfume 100ml,105,18.0,1890.00,Fatima,Cash
+Muscat Supplies,11.11.2026,TIMMY DISH LIQUID 1L,55,4.25,233.75,Fatima,Cash
+Dar Es Salaam Wholesale,11.11.2026,Excel Power Extension 4way,82,14.0,1148.00,Fatima,Bank Transfer
+Karachi Bazaar Co,11.11.2026,Baby Diana Wipes 80pc,47,3.56,167.44,Ravi,Bank Transfer
+Kampala Traders,11.11.2026,Excel Power Extension 4way,112,12.6,1411.20,Omar,Bank Transfer
+Al Noor Trading,11 Nov 2026,Lady Diana Hair Oil,22,6.0,132.00,Omar,Cash
+Nairobi Mart,11.11.2026,Kawashi Steel Pan 28cm,97,20.9,2027.30,Ravi,Cash
+Dar Es Salaam Wholesale,12.11.2026,Excel Power Extension 4way,65,14.0,910.00,Ravi,Cash
+Walk-in,12.11.2026,Solo Luggage 24in,8,85.0,680.00,Ravi,Cash
+Muscat Supplies,12.11.2026,Lady Diana Hair Oil,6,6.0,36.00,Ravi,Credit
+Lagos Imports Ltd,12.11.2026,Excel Power Extension 4way,8,13.3,106.40,Fatima,Bank Transfer
+Kampala Traders,12.11.2026,Durasonic Earphones,18,10.35,186.30,Fatima,Credit
+Walk-in,12 Nov 2026,Feah Body Spray 200ml,207,9.5,1966.50,Omar,Credit
+Nairobi Mart,12.11.2026,Party Balloons 50pk,15,5.0,75.00,Omar,Bank Transfer
+Al Noor Trading,12.11.2026,TIMMY DISH LIQUID 1L,87,3.83,332.78,Ravi,Credit
+Riyadh General Store,12.11.2026,Party Balloons 50pk,91,4.75,432.25,Ravi,Cash
+Walk-in,12.11.2026,Easyclean Scrub Pad 6pk,100,2.25,225.00,Ravi,Credit
+Dar Es Salaam Wholesale,12.11.2026,Stationery Gel Pen 10pk,78,3.0,234.00,Fatima,Bank Transfer
+Karachi Bazaar Co,12.11.2026,Durasonic Earphones,3,11.5,34.50,Omar,Bank Transfer
+Dar Es Salaam Wholesale,12 Nov 2026,Durasonic Earphones,3,10.92,32.77,Fatima,Credit
+Walk-in,12.11.2026,Durasonic Earphones,16,10.35,165.60,Fatima,Credit
+Nairobi Mart,14.11.2026,Timmy Dish Liquid 1L,51,4.25,216.75,Omar,Cash
+Walk-in,14.11.2026,Lady Diana Hair Oil,38,5.7,216.60,Fatima,Bank Transfer
+Kampala Traders,14.11.2026,Napoleon Perfume 100ml,54,16.2,874.80,Ravi,Credit
+Dar Es Salaam Wholesale,14.11.2026,Lady Diana Hair Oil,49,6.0,294.00,Fatima,Credit
+Lagos Imports Ltd,14.11.2026,Timmy Dish Liquid 1L,109,4.25,463.25,Omar,Credit
+Lagos Imports Ltd,14 Nov 2026,Lady Diana Hair Oil,43,6.0,258.00,Ravi,Cash
+Karachi Bazaar Co,14.11.2026,EXCEL POWER EXTENSION 4WAY,87,14.0,1218.00,Omar,Credit
+Al Noor Trading,14.11.2026,Napoleon Perfume 100ml,59,17.1,1008.90,Ravi,Credit
+Karachi Bazaar Co,14.11.2026,Easyclean Scrub Pad 6pk,27,2.25,60.75,Ravi,Bank Transfer
+Nairobi Mart,14.11.2026,Easyclean Scrub Pad 6pk,59,2.38,140.12,Omar,Cash
+Kampala Traders,14.11.2026,Party Balloons 50pk,28,5.0,140.00,Omar,Cash
+Nairobi Mart,14.11.2026,Feah Body Spray 200ml,194,8.55,1658.70,Ravi,Cash
+Lagos Imports Ltd,14 Nov 2026,Kawashi Steel Pan 28cm,40,22.0,880.00,Omar,Credit
+Walk-in,15.11.2026,Excel Power Extension 4way,-1,14.0,-14.00,Omar,Refund
+Lagos Imports Ltd,15.11.2026,Easyclean Scrub Pad 6pk,19,2.25,42.75,Omar,Bank Transfer
+Nairobi Mart,15.11.2026,Lady Diana Hair Oil,77,6.0,462.00,Fatima,Bank Transfer
+Walk-in,15.11.2026,Feah Body Spray 200ml,78,9.5,741.00,Omar,Bank Transfer
+Dar Es Salaam Wholesale,15.11.2026,Durasonic Earphones,23,10.92,251.27,Ravi,Credit
+Kampala Traders,15.11.2026,Easyclean Scrub Pad 6pk,69,2.38,163.88,Ravi,Cash
+Nairobi Mart,15 Nov 2026,FEAH BODY SPRAY 200ML,131,9.5,1244.50,Omar,Cash
+Al Noor Trading,15.11.2026,Excel Power Extension 4way,112,13.3,"1,489.60",Ravi,Bank Transfer
+Karachi Bazaar Co,15.11.2026,Timmy Dish Liquid 1L,67,3.83,256.28,Omar,Credit
+Kampala Traders,15.11.2026,Durasonic Earphones,20,11.5,230.00,Ravi,Cash
+Walk-in,15.11.2026,Excel Power Extension 4way,93,14.0,1302.00,Ravi,Cash
+Lagos Imports Ltd,15.11.2026,Lady Diana Hair Oil,35,6.0,210.00,Omar,Credit
+Dar Es Salaam Wholesale,15.11.2026,Timmy Dish Liquid 1L,104,4.04,419.90,Omar,Credit
+Karachi Bazaar Co,15 Nov 2026,Timmy Dish Liquid 1L,67,4.25,284.75,Ravi,Credit
+Al Noor Trading,16.11.2026,Baby Diana Wipes 80pc,46,3.38,155.25,Omar,Cash
+Lagos Imports Ltd,16.11.2026,Stationery Gel Pen 10pk,63,3.0,189.00,Omar,Credit
+Riyadh General Store,16.11.2026,Easyclean Scrub Pad 6pk,100,2.5,250.00,Fatima,Cash
+Muscat Supplies,16.11.2026,Baby Diana Wipes 80pc,23,3.38,77.62,Fatima,Cash
+Nairobi Mart,16.11.2026,Kawashi Steel Pan 28cm,23,22.0,506.00,Ravi,Cash
+Karachi Bazaar Co,16.11.2026,DURASONIC EARPHONES,3,11.5,34.50,Ravi,Credit
+Dar Es Salaam Wholesale,16 Nov 2026,Excel Power Extension 4way,74,14.0,1036.00,Fatima,Credit
+Lagos Imports Ltd,16.11.2026,Napoleon Perfume 100ml,39,16.2,631.80,Ravi,Credit
+Nairobi Mart,16.11.2026,Kawashi Steel Pan 28cm,59,22.0,1298.00,Ravi,Bank Transfer
+Riyadh General Store,16.11.2026,Feah Body Spray 200ml,128,9.5,1216.00,Omar,Cash
+Nairobi Mart,16.11.2026,Baby Diana Wipes 80pc,115,3.75,431.25,Ravi,Credit
+Kampala Traders,16.11.2026,Stationery Gel Pen 10pk,80,3.0,240.00,Ravi,Credit
+Nairobi Mart,16.11.2026,Napoleon Perfume 100ml,22,18.0,396.00,Omar,Cash
+Muscat Supplies,16 Nov 2026,Napoleon Perfume 100ml,49,16.2,793.80,Fatima,Credit
+Muscat Supplies,16.11.2026,Easyclean Scrub Pad 6pk,26,2.5,65.00,Ravi,Bank Transfer
+Lagos Imports Ltd,16.11.2026,Durasonic Earphones,15,11.5,172.50,Omar,Cash
+Karachi Bazaar Co,17.11.2026,Lady Diana Hair Oil,-6,5.7,-34.20,Ravi,Refund
+Karachi Bazaar Co,17.11.2026,Lady Diana Hair Oil,115,5.7,655.50,Omar,Cash
+Riyadh General Store,17.11.2026,EXCEL POWER EXTENSION 4WAY,111,14.0,1554.00,Omar,Credit
+Nairobi Mart,17.11.2026,Lady Diana Hair Oil,21,5.4,113.40,Fatima,Credit
+Al Noor Trading,17 Nov 2026,Party Balloons 50pk,61,5.0,305.00,Ravi,Bank Transfer
+Lagos Imports Ltd,17.11.2026,Solo Luggage 24in,6,85.0,510.00,Ravi,Bank Transfer
+Muscat Supplies,17.11.2026,Kawashi Steel Pan 28cm,93,22.0,2046.00,Fatima,Credit
+Al Noor Trading,17.11.2026,Timmy Dish Liquid 1L,61,4.04,246.29,Fatima,Cash
+Al Noor Trading,17.11.2026,Party Balloons 50pk,105,4.75,498.75,Ravi,Cash
+Al Noor Trading,17.11.2026,Party Balloons 50pk,102,5.0,510.00,Fatima,Cash
+Dar Es Salaam Wholesale,17.11.2026,Napoleon Perfume 100ml,21,16.2,340.20,Fatima,Bank Transfer
+Nairobi Mart,17 Nov 2026,Stationery Gel Pen 10pk,17,3.0,51.00,Fatima,Cash
+Dar Es Salaam Wholesale,17.11.2026,Kawashi Steel Pan 28cm,59,22.0,1298.00,Omar,Bank Transfer
+Al Noor Trading,17.11.2026,Party Balloons 50pk,120,5.0,600.00,Omar,Cash
+Kampala Traders,17.11.2026,Party Balloons 50pk,44,5.0,220.00,Fatima,Cash
+Lagos Imports Ltd,18.11.2026,KAWASHI STEEL PAN 28CM,54,22.0,1188.00,Omar,Cash
+Karachi Bazaar Co,18.11.2026,Excel Power Extension 4way,52,14.0,728.00,Ravi,Cash
+Lagos Imports Ltd,18.11.2026,Timmy Dish Liquid 1L,87,4.25,369.75,Omar,Credit
+Karachi Bazaar Co,18 Nov 2026,Napoleon Perfume 100ml,6,16.2,97.20,Fatima,Cash
+Karachi Bazaar Co,18.11.2026,Excel Power Extension 4way,97,14.0,1358.00,Fatima,Cash
+Nairobi Mart,18.11.2026,Napoleon Perfume 100ml,92,17.1,1573.20,Fatima,Cash
+Kampala Traders,18.11.2026,Lady Diana Hair Oil,22,6.0,132.00,Ravi,Bank Transfer
+Nairobi Mart,18.11.2026,Durasonic Earphones,11,11.5,126.50,Ravi,Bank Transfer
+Walk-in,18.11.2026,Party Balloons 50pk,15,5.0,75.00,Fatima,Credit
+Kampala Traders,19.11.2026,Napoleon Perfume 100ml,70,18.0,1260.00,Fatima,Bank Transfer
+Nairobi Mart,19 Nov 2026,Stationery Gel Pen 10pk,8,3.0,24.00,Fatima,Credit
+Dar Es Salaam Wholesale,19.11.2026,Party Balloons 50pk,11,5.0,55.00,Omar,Cash
+Walk-in,19.11.2026,Stationery Gel Pen 10pk,56,3.0,168.00,Fatima,Credit
+Lagos Imports Ltd,19.11.2026,LADY DIANA HAIR OIL,35,5.7,199.50,Fatima,Credit
+Karachi Bazaar Co,19.11.2026,Feah Body Spray 200ml,106,9.5,1007.00,Fatima,Cash
+Walk-in,19.11.2026,Napoleon Perfume 100ml,58,18.0,1044.00,Ravi,Credit
+Al Noor Trading,19.11.2026,Baby Diana Wipes 80pc,103,3.75,386.25,Fatima,Credit
+Nairobi Mart,19 Nov 2026,Lady Diana Hair Oil,6,6.0,36.00,Fatima,Cash
+Walk-in,19.11.2026,Feah Body Spray 200ml,220,9.03,1985.50,Fatima,Bank Transfer
+Lagos Imports Ltd,19.11.2026,Napoleon Perfume 100ml,24,18.0,432.00,Ravi,Bank Transfer
+Kampala Traders,19.11.2026,Party Balloons 50pk,96,4.5,432.00,Fatima,Cash
+Al Noor Trading,21.11.2026,Stationery Gel Pen 10pk,113,3.0,339.00,Fatima,Credit
+Muscat Supplies,21.11.2026,Feah Body Spray 200ml,97,9.03,875.43,Fatima,Credit
+Muscat Supplies,21.11.2026,Timmy Dish Liquid 1L,52,4.25,221.00,Fatima,Cash
+Walk-in,21 Nov 2026,Baby Diana Wipes 80pc,49,3.38,165.38,Fatima,Bank Transfer
+Al Noor Trading,21.11.2026,Feah Body Spray 200ml,197,9.5,1871.50,Fatima,Credit
+Walk-in,21.11.2026,EASYCLEAN SCRUB PAD 6PK,31,2.5,77.50,Ravi,Bank Transfer
+Dar Es Salaam Wholesale,21.11.2026,Lady Diana Hair Oil,60,6.0,360.00,Ravi,Credit
+Muscat Supplies,21.11.2026,Durasonic Earphones,20,11.5,230.00,Ravi,Cash
+Karachi Bazaar Co,21.11.2026,Napoleon Perfume 100ml,12,18.0,216.00,Ravi,Cash
+Karachi Bazaar Co,22.11.2026,Baby Diana Wipes 80pc,51,3.56,181.69,Ravi,Credit
+Muscat Supplies,22 Nov 2026,Kawashi Steel Pan 28cm,58,22.0,1276.00,Fatima,Cash
+Dar Es Salaam Wholesale,22.11.2026,Solo Luggage 24in,10,85.0,850.00,Omar,Cash
+Dar Es Salaam Wholesale,22.11.2026,Easyclean Scrub Pad 6pk,51,2.5,127.50,Ravi,Credit
+Muscat Supplies,22.11.2026,Timmy Dish Liquid 1L,52,4.25,221.00,Omar,Cash
+Nairobi Mart,22.11.2026,Napoleon Perfume 100ml,91,18.0,1638.00,Omar,Credit
+Nairobi Mart,22.11.2026,Feah Body Spray 200ml,20,9.5,190.00,Fatima,Cash
+Nairobi Mart,22.11.2026,Feah Body Spray 200ml,156,9.03,1407.90,Ravi,Bank Transfer
+Walk-in,22 Nov 2026,Napoleon Perfume 100ml,52,18.0,936.00,Fatima,Cash
+Nairobi Mart,23.11.2026,NAPOLEON PERFUME 100ML,105,18.0,"1,890.00",Ravi,Cash
+Lagos Imports Ltd,23.11.2026,Easyclean Scrub Pad 6pk,10,2.38,23.75,Fatima,Cash
+Lagos Imports Ltd,23.11.2026,Solo Luggage 24in,5,85.0,425.00,Fatima,Credit
+Lagos Imports Ltd,23.11.2026,Party Balloons 50pk,53,5.0,265.00,Fatima,Credit
+Riyadh General Store,23.11.2026,Excel Power Extension 4way,86,14.0,1204.00,Ravi,Cash
+Nairobi Mart,23.11.2026,Feah Body Spray 200ml,125,9.5,1187.50,Omar,Credit
+Nairobi Mart,23 Nov 2026,Excel Power Extension 4way,80,13.3,1064.00,Omar,Credit
+Nairobi Mart,23.11.2026,Baby Diana Wipes 80pc,6,3.75,22.50,Ravi,Bank Transfer
+Dar Es Salaam Wholesale,24.11.2026,Timmy Dish Liquid 1L,8,4.04,32.30,Omar,Credit
+Muscat Supplies,24.11.2026,Durasonic Earphones,17,11.5,195.50,Ravi,Bank Transfer
+Lagos Imports Ltd,24.11.2026,Timmy Dish Liquid 1L,104,3.83,397.80,Fatima,Credit
+Al Noor Trading,24.11.2026,Lady Diana Hair Oil,25,6.0,150.00,Fatima,Credit
+Muscat Supplies,24.11.2026,Baby Diana Wipes 80pc,12,3.75,45.00,Fatima,Cash
+Lagos Imports Ltd,24 Nov 2026,BABY DIANA WIPES 80PC,100,3.75,375.00,Ravi,Credit
+Lagos Imports Ltd,24.11.2026,Timmy Dish Liquid 1L,86,4.04,347.22,Fatima,Credit
+Karachi Bazaar Co,24.11.2026,Napoleon Perfume 100ml,12,17.1,205.20,Fatima,Credit
+Riyadh General Store,24.11.2026,Solo Luggage 24in,6,80.75,484.50,Ravi,Bank Transfer
+Lagos Imports Ltd,24.11.2026,Baby Diana Wipes 80pc,39,3.75,146.25,Fatima,Credit
+Dar Es Salaam Wholesale,24.11.2026,Lady Diana Hair Oil,26,5.7,148.20,Fatima,Bank Transfer
+Riyadh General Store,24.11.2026,Durasonic Earphones,5,10.35,51.75,Omar,Credit
+Muscat Supplies,24 Nov 2026,Baby Diana Wipes 80pc,44,3.56,156.75,Omar,Cash
+Nairobi Mart,24.11.2026,Excel Power Extension 4way,23,14.0,322.00,Ravi,Bank Transfer
+Kampala Traders,24.11.2026,Feah Body Spray 200ml,74,8.55,632.70,Omar,Bank Transfer
+Karachi Bazaar Co,25.11.2026,Lady Diana Hair Oil,40,5.7,228.00,Ravi,Cash
+Al Noor Trading,25.11.2026,Easyclean Scrub Pad 6pk,36,2.25,81.00,Fatima,Cash
+Walk-in,25.11.2026,Stationery Gel Pen 10pk,50,2.85,142.50,Ravi,Cash
+Lagos Imports Ltd,25.11.2026,BABY DIANA WIPES 80PC,18,3.75,67.50,Ravi,Cash
+Karachi Bazaar Co,25 Nov 2026,Feah Body Spray 200ml,244,9.5,2318.00,Fatima,Credit
+Muscat Supplies,25.11.2026,Durasonic Earphones,13,11.5,149.50,Fatima,Cash
+Muscat Supplies,25.11.2026,Napoleon Perfume 100ml,83,18.0,1494.00,Omar,Cash
+Dar Es Salaam Wholesale,25.11.2026,Feah Body Spray 200ml,28,9.5,266.00,Omar,Credit
+Al Noor Trading,25.11.2026,Easyclean Scrub Pad 6pk,-1,2.25,-2.25,Omar,Refund
+Lagos Imports Ltd,25.11.2026,Lady Diana Hair Oil,120,6.0,720.00,Ravi,Cash
+Kampala Traders,25.11.2026,Baby Diana Wipes 80pc,11,3.75,41.25,Omar,Cash
+Kampala Traders,25 Nov 2026,Baby Diana Wipes 80pc,8,3.56,28.50,Fatima,Credit
+Dar Es Salaam Wholesale,25.11.2026,Durasonic Earphones,29,10.35,300.15,Omar,Cash
+Al Noor Trading,25.11.2026,Baby Diana Wipes 80pc,118,3.75,442.50,Ravi,Credit
+Muscat Supplies,25.11.2026,Excel Power Extension 4way,32,14.0,448.00,Fatima,Bank Transfer
+Riyadh General Store,26.11.2026,Easyclean Scrub Pad 6pk,66,2.5,165.00,Fatima,Credit
+Karachi Bazaar Co,26.11.2026,BABY DIANA WIPES 80PC,74,3.75,277.50,Fatima,Cash
+Karachi Bazaar Co,26.11.2026,Napoleon Perfume 100ml,8,18.0,144.00,Ravi,Credit
+Riyadh General Store,26 Nov 2026,Timmy Dish Liquid 1L,27,4.25,114.75,Ravi,Bank Transfer
+Kampala Traders,26.11.2026,Stationery Gel Pen 10pk,12,3.0,36.00,Fatima,Bank Transfer
+Riyadh General Store,26.11.2026,Solo Luggage 24in,8,76.5,612.00,Ravi,Credit
+Nairobi Mart,26.11.2026,Timmy Dish Liquid 1L,8,4.25,34.00,Omar,Cash
+Kampala Traders,26.11.2026,Napoleon Perfume 100ml,69,18.0,1242.00,Omar,Bank Transfer
+Nairobi Mart,26.11.2026,Feah Body Spray 200ml,35,9.5,332.50,Fatima,Credit
+Muscat Supplies,26.11.2026,Lady Diana Hair Oil,36,6.0,216.00,Fatima,Credit
+Nairobi Mart,28 Nov 2026,Napoleon Perfume 100ml,45,16.2,729.00,Fatima,Credit
+Karachi Bazaar Co,28.11.2026,Feah Body Spray 200ml,50,8.55,427.50,Omar,Cash
+Riyadh General Store,28.11.2026,Timmy Dish Liquid 1L,48,4.25,204.00,Fatima,Cash
+Lagos Imports Ltd,28.11.2026,Easyclean Scrub Pad 6pk,115,2.5,287.50,Fatima,Bank Transfer
+Lagos Imports Ltd,28.11.2026,STATIONERY GEL PEN 10PK,89,2.85,253.65,Ravi,Bank Transfer
+Kampala Traders,28.11.2026,Solo Luggage 24in,3,85.0,255.00,Ravi,Cash
+Walk-in,28.11.2026,Party Balloons 50pk,45,5.0,225.00,Omar,Credit
+Karachi Bazaar Co,28 Nov 2026,Excel Power Extension 4way,33,12.6,415.80,Ravi,Cash
+Karachi Bazaar Co,28.11.2026,Solo Luggage 24in,5,85.0,425.00,Omar,Cash
+Al Noor Trading,28.11.2026,Stationery Gel Pen 10pk,78,2.85,222.30,Omar,Credit
+Riyadh General Store,28.11.2026,Lady Diana Hair Oil,68,6.0,408.00,Fatima,Cash
+Lagos Imports Ltd,29.11.2026,Excel Power Extension 4way,45,14.0,630.00,Ravi,Bank Transfer
+Nairobi Mart,29.11.2026,Baby Diana Wipes 80pc,6,3.75,22.50,Fatima,Credit
+Muscat Supplies,29.11.2026,Stationery Gel Pen 10pk,13,3.0,39.00,Ravi,Cash
+Riyadh General Store,29 Nov 2026,Easyclean Scrub Pad 6pk,119,2.5,297.50,Fatima,Credit
+Karachi Bazaar Co,29.11.2026,Timmy Dish Liquid 1L,118,4.04,476.72,Omar,Cash
+Lagos Imports Ltd,29.11.2026,Excel Power Extension 4way,38,14.0,532.00,Omar,Bank Transfer
+Muscat Supplies,29.11.2026,BABY DIANA WIPES 80PC,14,3.75,52.50,Fatima,Cash
+Nairobi Mart,29.11.2026,Baby Diana Wipes 80pc,105,3.38,354.38,Fatima,Credit
+Kampala Traders,29.11.2026,Durasonic Earphones,12,10.35,124.20,Omar,Cash
+Kampala Traders,29.11.2026,Stationery Gel Pen 10pk,58,3.0,174.00,Omar,Cash
+Kampala Traders,29 Nov 2026,Stationery Gel Pen 10pk,5,3.0,15.00,Omar,Cash
+Walk-in,30.11.2026,Feah Body Spray 200ml,127,8.55,1085.85,Omar,Cash
+Nairobi Mart,30.11.2026,Solo Luggage 24in,5,85.0,425.00,Ravi,Cash
+Lagos Imports Ltd,30.11.2026,Durasonic Earphones,6,11.5,69.00,Fatima,Bank Transfer
+Karachi Bazaar Co,30.11.2026,Stationery Gel Pen 10pk,8,2.85,22.80,Ravi,Credit
+Walk-in,30.11.2026,Kawashi Steel Pan 28cm,29,20.9,606.10,Omar,Credit
+Muscat Supplies,30.11.2026,Baby Diana Wipes 80pc,38,3.75,142.50,Ravi,Credit
+Al Noor Trading,30 Nov 2026,Timmy Dish Liquid 1L,11,4.25,46.75,Omar,Cash
+Dar Es Salaam Wholesale,30.11.2026,Lady Diana Hair Oil,42,5.4,226.80,Ravi,Credit
+Karachi Bazaar Co,30.11.2026,LADY DIANA HAIR OIL,8,6.0,48.00,Omar,Bank Transfer
+Muscat Supplies,30.11.2026,Lady Diana Hair Oil,65,6.0,390.00,Omar,Cash
+Lagos Imports Ltd,30.11.2026,Baby Diana Wipes 80pc,67,3.75,251.25,Ravi,Credit
+Kampala Traders,30.11.2026,Durasonic Earphones,7,11.5,80.50,Fatima,Bank Transfer
+Nairobi Mart,30.11.2026,Easyclean Scrub Pad 6pk,57,2.25,128.25,Omar,Credit
+Lagos Imports Ltd,30 Nov 2026,Feah Body Spray 200ml,55,9.5,522.50,Omar,Bank Transfer
+Muscat Supplies,30.11.2026,Timmy Dish Liquid 1L,62,4.25,263.50,Omar,Cash
+Walk-in,01.12.2026,Solo Luggage 24in,7,85.0,595.00,Ravi,Credit
+Kampala Traders,01.12.2026,Durasonic Earphones,27,10.35,279.45,Ravi,Credit
+Lagos Imports Ltd,01.12.2026,Stationery Gel Pen 10pk,108,3.0,324.00,Ravi,Cash
+Muscat Supplies,01.12.2026,Kawashi Steel Pan 28cm,110,22.0,"2,420.00",Fatima,Bank Transfer
+Lagos Imports Ltd,01.12.2026,Timmy Dish Liquid 1L,10,4.04,40.38,Ravi,Cash
+Karachi Bazaar Co,01 Dec 2026,Easyclean Scrub Pad 6pk,107,2.25,240.75,Ravi,Cash
+Nairobi Mart,01.12.2026,PARTY BALLOONS 50PK,115,4.75,546.25,Fatima,Cash
+Nairobi Mart,01.12.2026,Baby Diana Wipes 80pc,27,3.75,101.25,Fatima,Credit
+Walk-in,02.12.2026,Excel Power Extension 4way,110,14.0,1540.00,Omar,Credit
+Dar Es Salaam Wholesale,02.12.2026,Kawashi Steel Pan 28cm,110,20.9,2299.00,Omar,Credit
+Muscat Supplies,02.12.2026,Solo Luggage 24in,8,85.0,680.00,Ravi,Cash
+Nairobi Mart,02.12.2026,Baby Diana Wipes 80pc,114,3.75,427.50,Fatima,Credit
+Muscat Supplies,02 Dec 2026,Durasonic Earphones,18,11.5,207.00,Fatima,Credit
+Walk-in,02.12.2026,Baby Diana Wipes 80pc,116,3.75,435.00,Fatima,Cash
+Karachi Bazaar Co,02.12.2026,Lady Diana Hair Oil,58,6.0,348.00,Omar,Credit
+Lagos Imports Ltd,02.12.2026,Napoleon Perfume 100ml,79,18.0,1422.00,Ravi,Credit
+Walk-in,02.12.2026,Lady Diana Hair Oil,105,6.0,630.00,Fatima,Bank Transfer
+Muscat Supplies,02.12.2026,Excel Power Extension 4way,109,14.0,1526.00,Omar,Bank Transfer
+Dar Es Salaam Wholesale,02.12.2026,Durasonic Earphones,9,10.92,98.32,Ravi,Credit
+Karachi Bazaar Co,02 Dec 2026,NAPOLEON PERFUME 100ML,65,18.0,1170.00,Omar,Bank Transfer
+Kampala Traders,02.12.2026,Durasonic Earphones,5,10.35,51.75,Omar,Cash
+Nairobi Mart,02.12.2026,Durasonic Earphones,29,11.5,333.50,Omar,Cash
+Riyadh General Store,02.12.2026,Stationery Gel Pen 10pk,65,3.0,195.00,Ravi,Cash
+Nairobi Mart,02.12.2026,Napoleon Perfume 100ml,87,18.0,1566.00,Ravi,Cash
+Dar Es Salaam Wholesale,03.12.2026,Kawashi Steel Pan 28cm,52,20.9,1086.80,Ravi,Credit
+Nairobi Mart,03.12.2026,Napoleon Perfume 100ml,8,18.0,144.00,Omar,Credit
+Karachi Bazaar Co,03 Dec 2026,Feah Body Spray 200ml,125,9.5,1187.50,Fatima,Credit
+Lagos Imports Ltd,03.12.2026,Timmy Dish Liquid 1L,112,4.25,476.00,Omar,Bank Transfer
+Riyadh General Store,03.12.2026,Baby Diana Wipes 80pc,80,3.38,270.00,Omar,Bank Transfer
+Lagos Imports Ltd,03.12.2026,Baby Diana Wipes 80pc,69,3.56,245.81,Omar,Cash
+Karachi Bazaar Co,03.12.2026,Solo Luggage 24in,9,80.75,726.75,Fatima,Credit
+Muscat Supplies,03.12.2026,Excel Power Extension 4way,95,14.0,1330.00,Ravi,Bank Transfer
+Dar Es Salaam Wholesale,03.12.2026,FEAH BODY SPRAY 200ML,83,9.5,788.50,Omar,Cash
+Nairobi Mart,05 Dec 2026,Kawashi Steel Pan 28cm,87,22.0,1914.00,Omar,Bank Transfer
+Kampala Traders,05.12.2026,Solo Luggage 24in,5,85.0,425.00,Omar,Cash
+Nairobi Mart,05.12.2026,Excel Power Extension 4way,63,14.0,882.00,Omar,Cash
+Al Noor Trading,05.12.2026,Baby Diana Wipes 80pc,21,3.75,78.75,Ravi,Credit
+Nairobi Mart,05.12.2026,Kawashi Steel Pan 28cm,24,19.8,475.20,Omar,Cash
+Muscat Supplies,05.12.2026,Solo Luggage 24in,6,85.0,510.00,Ravi,Bank Transfer
+Lagos Imports Ltd,05.12.2026,Party Balloons 50pk,18,4.75,85.50,Omar,Bank Transfer
+Muscat Supplies,05 Dec 2026,Party Balloons 50pk,81,4.5,364.50,Omar,Bank Transfer
+Riyadh General Store,05.12.2026,Lady Diana Hair Oil,5,5.4,27.00,Omar,Credit
+Kampala Traders,05.12.2026,Solo Luggage 24in,9,76.5,688.50,Ravi,Credit
+Al Noor Trading,05.12.2026,Party Balloons 50pk,57,4.5,256.50,Ravi,Cash
+Dar Es Salaam Wholesale,06.12.2026,Excel Power Extension 4way,57,12.6,718.20,Fatima,Credit
+Muscat Supplies,06.12.2026,EXCEL POWER EXTENSION 4WAY,38,12.6,478.80,Ravi,Cash
+Kampala Traders,06.12.2026,Kawashi Steel Pan 28cm,69,22.0,1518.00,Fatima,Credit
+Lagos Imports Ltd,06 Dec 2026,Lady Diana Hair Oil,65,6.0,390.00,Omar,Cash
+Kampala Traders,06.12.2026,Excel Power Extension 4way,33,14.0,462.00,Omar,Bank Transfer
+Lagos Imports Ltd,06.12.2026,Timmy Dish Liquid 1L,92,4.25,391.00,Omar,Credit
+Muscat Supplies,06.12.2026,Lady Diana Hair Oil,65,6.0,390.00,Ravi,Credit
+Karachi Bazaar Co,06.12.2026,Party Balloons 50pk,117,4.5,526.50,Omar,Bank Transfer
+Muscat Supplies,06.12.2026,Party Balloons 50pk,50,4.5,225.00,Omar,Credit
+Walk-in,06.12.2026,Stationery Gel Pen 10pk,96,3.0,288.00,Fatima,Cash
+Nairobi Mart,06 Dec 2026,Napoleon Perfume 100ml,95,16.2,1539.00,Ravi,Bank Transfer
+Al Noor Trading,06.12.2026,Party Balloons 50pk,45,5.0,225.00,Omar,Cash
+Karachi Bazaar Co,06.12.2026,Solo Luggage 24in,1,85.0,85.00,Omar,Credit
+Kampala Traders,06.12.2026,Solo Luggage 24in,7,80.75,565.25,Omar,Cash
+,Grand Total,,,,451773.86,,

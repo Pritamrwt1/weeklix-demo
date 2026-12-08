@@ -1,0 +1,12 @@
+# Secrets: NEVER upload these to GitHub
+.env
+.streamlit/secrets.toml
+
+# Python leftovers
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Generated each run
+weekly_report.html
