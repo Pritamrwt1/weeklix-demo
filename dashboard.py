@@ -27,6 +27,15 @@ import plotly.io as pio
 import streamlit as st
 from dotenv import load_dotenv
 
+# Our own modules. Streamlit re-runs THIS file on every visit, but keeps other modules it has
+# already imported in memory. After an update (e.g. a new push to Streamlit Cloud) that can mix
+# new dashboard code with old helper code and crash. Reloading them (dependencies first) prevents it.
+import importlib
+
+import read_data, clean_data, analyze as analyze_module, brand, summary, briefing  # noqa: E401
+for module in (read_data, clean_data, analyze_module, brand, summary, briefing):
+    importlib.reload(module)
+
 import brand as b
 import briefing as br
 from analyze import add_week_column, analyze
