@@ -109,7 +109,7 @@ The email has no shadows: the card has a 1px `#E6E4E0` border on the grey canvas
   - "Worth about AED X/week" sits in a 104px right-hand column.
   - Items are separated by hairlines.
 - **Good news.** One line in a `#F7F7F5` box, with "Good news:" in green.
-- **Button.** Teal, 8px radius, white 15px bold: "Open your dashboard →".
+- **Button.** Centred; teal, 8px radius, white 15px bold: "Open your dashboard →".
 - **Phones** (≤620px, from the one `<style>` block):
   - The card padding shrinks and the verdict drops to 20px.
   - Sales takes the full width and the other two tiles sit side by side.

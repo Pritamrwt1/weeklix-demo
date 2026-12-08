@@ -225,9 +225,9 @@ def action_html(number: int, a: dict, first: bool) -> str:
 
 
 def button_html(url: str) -> str:
-    """A rounded teal button (full width on phones)."""
+    """A rounded teal button, centred (full width on phones)."""
     return f"""
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" class="wx-btn"><tr>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" class="wx-btn" style="margin:0 auto;"><tr>
   <td bgcolor="{b.TEAL}" align="center" style="background-color:{b.TEAL};border-radius:8px;">
     <a href="{esc(url)}" target="_blank" style="display:inline-block;padding:13px 26px;font-family:{SANS};font-size:15px;line-height:20px;font-weight:bold;color:#FFFFFF;text-decoration:none;border-radius:8px;">Open your dashboard &rarr;</a>
   </td></tr></table>"""
@@ -285,7 +285,7 @@ def build_email_html(results: dict, summary: dict) -> str:
           <tr><td><table {ROW}>{actions}</table></td></tr>
           {good_news}
 
-          <tr><td style="padding:24px 0 0 0;">{button_html(dashboard_url)}</td></tr>
+          <tr><td align="center" style="padding:24px 0 0 0;text-align:center;">{button_html(dashboard_url)}</td></tr>
         </table>
       </td></tr>
       <tr><td align="center" style="padding:18px 16px 32px 16px;font-family:{SANS};font-size:12px;line-height:18px;color:{b.MUTED};">
