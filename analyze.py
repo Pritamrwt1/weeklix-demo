@@ -121,11 +121,14 @@ def minimum_stock(df: pd.DataFrame, product: str) -> dict:
     return {"average_weekly_units": round(avg_units), "suggested_minimum_stock_units": suggested}
 
 
-def analyze(df: pd.DataFrame) -> dict:
-    """Calculate the weekly numbers. Returns a dictionary."""
+def analyze(df: pd.DataFrame, week_start=None) -> dict:
+    """Calculate the weekly numbers. Returns a dictionary.
+
+    week_start: the Monday of the week to report on. Leave it empty for the latest full week
+    (the dashboard's Week slicer passes an earlier one)."""
     df = add_week_column(df)
 
-    this_week = latest_full_week(df)
+    this_week = pd.Timestamp(week_start) if week_start is not None else latest_full_week(df)
     last_week = this_week - pd.Timedelta(weeks=1)
     df = df[df["week"] <= this_week]  # ignore any unfinished week at the end
 

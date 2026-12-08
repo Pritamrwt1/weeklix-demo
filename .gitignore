@@ -10,3 +10,13 @@ venv/
 
 # Generated each run
 weekly_report.html
+
+# Local AI-tool setup (installed per machine by `npx impeccable install`; settings.local.json is private)
+.claude/
+.cursor/
+.gemini/
+.agent/
+.agents/
+
+# Impeccable: keep config.json and surfaces/ (shared design records); the cache is per machine
+.impeccable/hook.cache.json

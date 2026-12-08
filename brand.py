@@ -1,45 +1,68 @@
 """
-Weeklix brand: colours, number formats and shared building blocks.
+Weeklix brand: clean, modern product UI (think Stripe receipts and a Power BI report).
 
-The email (send_email.py) and the dashboard (dashboard.py) both import from here,
-so they always look and read like one product. Change a colour here and it changes
-everywhere.
+The email (send_email.py) and the dashboard (dashboard.py) both import from here, so they
+always look like one product. Change a colour here and it changes everywhere.
 
-Rule: green, red and amber are used ONLY to mean something
-(up, down, warning). Never as decoration.
+Rules:
+- White cards on a light grey canvas. Teal is the brand colour (buttons, the current week).
+- Green, red and amber are used ONLY to mean something (up / opportunity, down / problem,
+  warning / risk). Never as decoration.
+- Every text colour below has at least 4.5:1 contrast on white (WCAG AA).
 """
 import os
 
 # --- Colours -----------------------------------------------------------------
-BACKGROUND = "#FAF9F6"   # warm off-white page
-CARD = "#FFFFFF"         # cards
-BORDER = "#E8E6E1"       # 1px card borders and dividers
-INK = "#1C2430"          # headings and main numbers
-MUTED = "#5B6472"        # secondary text
-FAINT = "#8A919C"        # tiny labels, axis text
-TEAL = "#0F5E5A"         # the ONE brand accent: logo, links, button, main chart line
-TEAL_SOFT = "#E7F0EF"    # very light teal (soft fills)
-GREY_BAR = "#D9D6CF"     # neutral bars in charts
+EMAIL_CANVAS = "#F2F2EF"  # the grey around the email card
+CANVAS = "#F3F2F1"        # the dashboard canvas (Power BI grey)
+CARD = "#FFFFFF"          # tiles and the email card
+BACKGROUND = CARD         # kept for older code: the surface charts sit on
+SUBTLE = "#F7F7F5"        # table headers, hover rows, KPI tiles in the email
+BORDER = "#E6E4E0"        # hairlines between rows, tile borders
+RULE = BORDER
+NAVY = "#1C2430"          # headings, big numbers, body text              (15.4:1)
+INK = NAVY
+MUTED = "#5B6573"         # secondary text                                (5.9:1)
+FAINT = "#6B7480"         # small labels, axis text                       (4.8:1)
+TEAL = "#0F5E5A"          # brand: buttons, the current week in charts    (7.6:1)
+TEAL_LIGHT = "#E3EFEE"    # teal tint: number circles, selected states
+GREY_BAR = "#C9CFD6"      # neutral bars in charts
+GRIDLINE = "#EDEBE8"      # the faintest chart rules
 
-UP = "#1E7F4F"           # green = going up / opportunity
-DOWN = "#B3261E"         # red = going down / problem
-WARN = "#B7791F"         # amber = warning / risk
+UP = "#1E7B46"            # green  = up / opportunity                    (5.4:1)
+DOWN = "#C23B32"          # red    = down / problem                      (4.9:1)
+WARN = "#D9962B"          # amber  = warning / risk (marks and fills only)
+UP_BG = "#E6F3EB"         # pill / strip backgrounds
+DOWN_BG = "#FBE9E7"
+WARN_BG = "#FBF1DF"
 
-# Light backgrounds for the small "pills" (same meaning, softer colour).
-PILL_BACKGROUND = {UP: "#E8F3EC", DOWN: "#F9E9E7", WARN: "#FBF3E3", MUTED: "#F0EFEB"}
+# Text versions of the meaning colours (amber is too light for text).
+UP_TEXT = UP
+WARN_TEXT = "#8A5A0E"     #                                               (5.6:1)
 
-# What each insight type means, and its colour bar.
+# Categories in the donut, in this fixed order (biggest first), then "Other" in grey.
+CATEGORY_COLOURS = ["#009B86", "#257DE0", "#F47230", "#6A4CE2", "#E05A95"]  # checked for colour-blind safety
+OTHER_COLOUR = "#D5D9DE"
+
+
+def text_colour(colour: str) -> str:
+    """The readable text version of a meaning colour."""
+    return {UP: UP_TEXT, WARN: WARN_TEXT}.get(colour, colour)
+
+
+# What each action type means.
 INSIGHT_COLOURS = {"opportunity": UP, "problem": DOWN, "risk": WARN}
 INSIGHT_LABELS = {"opportunity": "Opportunity", "problem": "Problem", "risk": "Risk"}
 
-# Status badge above the verdict: same meaning colours.
+# The status label beside the verdict.
 STATUS_COLOURS = {"good": UP, "watch": WARN, "tough": DOWN}
+STATUS_BACKGROUNDS = {"good": UP_BG, "watch": WARN_BG, "tough": DOWN_BG}
 
-# Fonts: Inter on the dashboard; email apps can't load web fonts, so email uses Arial.
-# Headlines and big numbers use a serif: Fraunces on the dashboard, Georgia in the email.
-DASHBOARD_FONT = "Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
-DASHBOARD_SERIF = "Fraunces, Georgia, 'Times New Roman', serif"
-EMAIL_FONT = "Arial, Helvetica, sans-serif"
+# Fonts. The dashboard self-hosts Inter (static/fonts). Email apps can't load web fonts,
+# so the email uses system fonts: Georgia for the verdict, the platform sans for the rest.
+DASHBOARD_FONT = "Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+DASHBOARD_SERIF = DASHBOARD_FONT
+EMAIL_FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 EMAIL_SERIF = "Georgia, 'Times New Roman', serif"
 
 
@@ -75,34 +98,18 @@ def week_label(results: dict) -> str:
     return f"Week of {short(results['week_start'])} – {short(results['week_end'])}"
 
 
-# --- Change "pills" --------------------------------------------------------------
+# --- Changes ---------------------------------------------------------------------
 
-def pill(change, suffix: str, is_percent: bool = True) -> dict:
-    """Describe a small coloured change label, e.g. ('▲ 10% vs normal week', green).
-    Returns {"text": ..., "colour": ..., "background": ...}."""
-    if change is None:
-        return {"text": f"– {suffix}", "colour": MUTED, "background": PILL_BACKGROUND[MUTED]}
-    number = f"{abs(change):.0f}%" if is_percent else f"{abs(change):,.0f}"
-    if round(change) > 0:
-        arrow, colour = "▲", UP
-    elif round(change) < 0:
-        arrow, colour = "▼", DOWN
-    else:
-        arrow, colour, number = "", MUTED, "no change"
-    text = f"{arrow} {number} {suffix}".strip()
-    return {"text": text, "colour": colour, "background": PILL_BACKGROUND[colour]}
+def signed_pct(pct) -> str:
+    """9.6 -> '+10%', -30.2 -> '−30%', 0 -> '0%'."""
+    return f"{'+' if pct > 0 else '−' if pct < 0 else ''}{abs(pct):.0f}%"
 
 
-def hero_stats(results: dict) -> list:
-    """The quiet row under the big sales number: [(label, value, colour), ...]."""
-    stats = [("Orders", f"{results['orders']:,}", INK)]
-    week_pct = results["sales_change_pct"]
-    if week_pct is not None:
-        colour = UP if week_pct > 0 else DOWN if week_pct < 0 else INK
-        stats.append(("vs last week", f"{'+' if week_pct > 0 else '−' if week_pct < 0 else ''}{abs(week_pct):.0f}%", colour))
-    if results["average_previous_4_weeks"]:
-        stats.append(("Normal week", aed(results["average_previous_4_weeks"]), INK))
-    return stats
+def change_colours(pct):
+    """(text colour, background) for a change pill. Grey when there is no change to show."""
+    if pct is None or round(pct) == 0:
+        return MUTED, SUBTLE
+    return (UP, UP_BG) if pct > 0 else (DOWN, DOWN_BG)
 
 
 def last_weeks(results: dict, count: int = 12) -> list:

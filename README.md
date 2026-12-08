@@ -13,7 +13,7 @@ summary, and builds both an email and a dashboard.
 | `analyze.py` | Pure pandas. Picks the latest full week (Mon–Sun) and works out the key numbers. |
 | `summary.py` | Sends **only those numbers** to Gemini for 3–5 insight cards (opportunity / problem / risk, each with a "What to do"). With no API key, it uses a template instead. |
 | `briefing.py` | Turns the numbers into a briefing: the verdict sentence, the status badge (Good week / Watch out / Tough week), the email subject, and the actions ranked by estimated AED value. |
-| `brand.py` | The Weeklix brand: colours, number formats, KPI cards and change pills, shared by the email and dashboard. |
+| `brand.py` | The Weeklix brand: colours, fonts and number formats, shared by the email and dashboard. |
 | `send_email.py` | Builds the HTML email and saves it as `weekly_report.html`. It can also send it by SMTP. |
 | `dashboard.py` | Streamlit dashboard (Plotly charts): KPI and insight cards, trend, products, categories, growing/falling, customers. The data source is in **Settings** at the bottom. |
 | `.streamlit/config.toml` | The dashboard's brand theme. |
@@ -70,10 +70,18 @@ python main.py "my_sales.xlsx"
 python main.py "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit"
 ```
 
-In the dashboard, type a file name into the sidebar box. For safety, it only accepts CSV / Excel
+In the dashboard, open the app with `?settings=1` and type a file name into Settings. For safety, it only accepts CSV / Excel
 files **inside this folder** or a public Google Sheets link.
 
-Send the email for real (fill in the `SMTP_...` and `EMAIL_TO` lines in `.env` first):
+Test the email in your own inbox first. For Gmail, put your address in `SMTP_USER` and a Google
+"App password" in `SMTP_PASSWORD` in `.env` (Google Account > Security > 2-Step Verification >
+App passwords). `SMTP_HOST` can stay empty: Gmail is the default.
+
+```powershell
+python send_email.py --test      # one copy to TEST_EMAIL_TO, or to SMTP_USER if that is empty
+```
+
+Send it for real to the client (`EMAIL_TO`):
 
 ```powershell
 python main.py --send
@@ -129,24 +137,38 @@ python send_email.py "Weeklix sample sales.csv"
 
 ## Design
 
-One brand for the email and dashboard, defined in `brand.py`: warm off-white page, white cards
-with a thin border, deep teal (`#0F5E5A`) as the only accent. Green, red and amber are used only
-to mean up, down and warning. Set `BUSINESS_NAME` in `.env` (or Streamlit secrets) to show the
-client's name in the header and footer.
+One brand for both, set in `brand.py`: white cards on a light grey canvas, navy text, teal
+(`#0F5E5A`) for the brand and the current week, and green / red / amber used only to mean up,
+down and warning. Set `BUSINESS_NAME` in `.env` (or Streamlit secrets) to show the client's name.
 
-Both read like an analyst's weekly briefing:
-- **A one-sentence verdict** at the top (serif: Fraunces on the dashboard, Georgia in the email), with a
-  status badge: **Good week** (sales at or above normal, at most 1 problem), **Tough week** (sales 10%+
-  below normal, or below normal with 2+ problems), otherwise **Watch out**.
-- **One big number** (sales this week) with a small 12-week chart.
-- **"3 things to do this week"**, ranked by an estimated weekly AED value, worked out only from
-  `analyze.py`'s numbers: a stock-out is worth what the product normally sells in a week; a falling or
-  growing product is worth the weekly difference vs the 4 weeks before.
-- The email subject and inbox preview come from the verdict, e.g. *"Good week: sales up 10%. 2 things to fix."*
+**The email** looks like a modern transactional email (Stripe / Revolut style): one white 600px card
+on `#F2F2EF`, the Weeklix wordmark and the week, a coloured status strip (**Good week**, **Watch out**
+or **Tough week**), the verdict in Georgia, three KPI tiles (sales with a 12-week sparkline, vs a
+normal week, orders) with change pills, the 3 things to do ranked by what each is worth, a "Good
+news" line and a teal button. It is built from tables with inline styles, no scripts and no web
+fonts, so it works in Gmail and Outlook. A small `<style>` block only adds phone rules (stacked
+tiles, full-width button); email apps that drop it still show a correct layout.
 
-The email is built from tables with inline styles only (no `<style>` block, scripts or web fonts),
-so it works in Gmail and Outlook, on desktop and phone. Before/after screenshots are in
-`screenshots/` (open `screenshots/compare.html` and `screenshots/round2/compare.html`).
+**The dashboard** is a one-screen, Power BI-style report (fits 1920x1080 without scrolling):
+- A top bar with three slicers: **Week**, **Category** and **Customer**. Every number and chart is
+  worked out again from the filtered rows with the same `analyze.py` logic. The full latest view
+  uses the Gemini summary (the same text as the email); sliced views use the instant template.
+- Tabs: **Overview** (5 KPI cards with sparklines; sales trend with the normal-week line and the
+  stock-out week labelled; the 3 things to do; top products; sales by category; top customers;
+  a product x week heatmap; growing and falling products), **Products**, **Customers**, **Data**
+  (the cleaned rows, with a CSV download).
+- One Plotly template for every chart (Inter, no axis lines, tooltips like "AED 41.5K").
+  Inter is self-hosted in `static/fonts`.
+- Streamlit's menu, footer and Deploy button are hidden. On Streamlit Community Cloud the
+  "Manage app" button is drawn outside the app and only shown to you (the owner), not to clients.
+- The data-source setting is hidden from clients; open the app with `?settings=1` to change it.
+
+**How "worth about" is worked out**: only from `analyze.py`'s numbers. A stock-out is worth what the
+product normally sells in a week; a falling or growing product is worth the weekly difference vs the
+4 weeks before. The email subject and inbox preview come from the verdict, e.g.
+*"Good week: sales up 10%. 2 things to fix."*
+
+Screenshots of this design are in `screenshots/final/`; earlier rounds are in `screenshots/`.
 
 ## The AI summary (Gemini)
 

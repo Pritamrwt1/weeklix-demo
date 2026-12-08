@@ -1,19 +1,22 @@
-# Weeklix brand theme for the Streamlit dashboard.
+# Weeklix theme for the Streamlit dashboard: a light, Power BI-style report.
 # The same colours are in brand.py (used by the email and the charts).
 
 [theme]
 base = "light"
-primaryColor = "#0F5E5A"              # deep teal: the one brand accent
-backgroundColor = "#FAF9F6"           # warm off-white page
-secondaryBackgroundColor = "#F3F1EC"  # inputs and expanders
-textColor = "#1C2430"                 # ink
-font = "sans-serif"                   # Inter is loaded by the CSS in dashboard.py
-borderColor = "#E8E6E1"
+primaryColor = "#0F5E5A"              # teal: tabs, selected slicer items, focus rings
+backgroundColor = "#F3F2F1"           # the grey canvas behind the tiles
+secondaryBackgroundColor = "#F3F2F1"  # slicer boxes and table headers
+textColor = "#1C2430"                 # navy
+font = "Inter, 'Segoe UI', sans-serif" # Inter is self-hosted in static/fonts (see the CSS in dashboard.py)
+borderColor = "#E1DFDD"
 showWidgetBorder = true
-baseRadius = "12px"
+baseRadius = "6px"
+
+[server]
+enableStaticServing = true            # serves ./static (the self-hosted font) at app/static/
 
 [client]
-toolbarMode = "viewer"     # hides the "Deploy" button and developer menu items
+toolbarMode = "viewer"                # hides the "Deploy" button and developer menu items
 showSidebarNavigation = false
 
 [browser]

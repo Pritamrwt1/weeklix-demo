@@ -1,5 +1,5 @@
 """
-Weeklix - Step 6: The full dashboard (Streamlit).
+Weeklix - Step 6: The dashboard (Streamlit), laid out like a Power BI report.
 
 Run it with:
     python -m streamlit run dashboard.py
@@ -10,15 +10,17 @@ Settings (API key, data source, business name) come from:
   - the .env file when running on your computer, or
   - Streamlit "secrets" when deployed on Streamlit Community Cloud.
 
-Design: colours and number formats come from brand.py, the same file the email uses,
-so the email and dashboard look like one product. The page reads like an analyst's
-weekly briefing: a verdict first, then the actions ranked by what they are worth. Charts use Plotly with one shared
-"weeklix" chart style (see make_chart_template below).
+Layout: a light grey canvas with white tiles. A top bar holds three slicers (Week, Category,
+Customer); every number and chart below is worked out again from the filtered sales rows,
+with the same analyze.py logic the email uses. Tabs: Overview (one screen, no scrolling on
+a 1920x1080 screen), Products, Customers, Data.
+
+Design: colours and number formats come from brand.py, the same file the email uses.
+Charts use Plotly with one shared "weeklix" chart style (see make_chart_template below).
 """
 import base64
 import hashlib
 import html
-import math
 import os
 from pathlib import Path
 
@@ -39,12 +41,13 @@ for module in (read_data, clean_data, analyze_module, brand, summary, briefing):
 
 import brand as b
 import briefing as br
-from analyze import add_week_column, analyze
+from analyze import add_week_column, analyze, latest_full_week
 from clean_data import clean_data
 from read_data import read_data
-from summary import make_summary
+from summary import make_summary, template_summary
 
-st.set_page_config(page_title="Weeklix weekly report", page_icon=":material/insights:", layout="wide")
+st.set_page_config(page_title="Weeklix weekly report", page_icon=":material/insights:", layout="wide",
+                   initial_sidebar_state="collapsed")
 
 APP_DIR = Path(__file__).resolve().parent  # the folder this file is in
 load_dotenv(APP_DIR / ".env")             # on your computer: settings from .env
@@ -68,94 +71,121 @@ esc = html.escape
 
 
 # ---------------------------------------------------------------------------
-# Page style (CSS). Hides Streamlit's own menu/footer and applies the brand.
+# Page style (CSS): the grey canvas, white tiles, and hiding Streamlit's own chrome.
 # ---------------------------------------------------------------------------
+
+GAP = 16  # px between tiles, and inside each tile
 
 CSS = f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap');
-
-/* Brand fonts: Inter for text, Fraunces (a serif) for the headline and big numbers */
+@font-face {{ font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+             src: url("app/static/fonts/inter-latin.woff2") format("woff2"); }}
 html, body, .stApp, .stMarkdown, button, input, textarea, select {{ font-family: {b.DASHBOARD_FONT}; }}
-.stApp {{ background: {b.BACKGROUND}; color: {b.INK}; }}
-.wx-serif {{ font-family: {b.DASHBOARD_SERIF}; font-weight: 400; letter-spacing: -0.01em; }}
-.wx-num, .wx-table td, .wx-serif {{ font-variant-numeric: tabular-nums lining-nums; }}
+.stApp {{ background: {b.CANVAS}; color: {b.NAVY}; }}
+.wx-num, .wx-table td, .wx-kpi-value {{ font-variant-numeric: tabular-nums; }}
+:focus-visible {{ outline: 2px solid {b.TEAL}; outline-offset: 2px; }}
 
-/* Hide Streamlit's menu, header bar, "Deploy" button, footer and running indicator */
-#MainMenu, footer, header[data-testid="stHeader"], [data-testid="stToolbar"],
-[data-testid="stDecoration"], [data-testid="stStatusWidget"], .stDeployButton {{ display: none !important; }}
+/* Hide Streamlit's menu, header bar, "Deploy" button, footer, running indicator and the
+   Community Cloud badges (the "Manage app" button lives outside the app on Streamlit Cloud,
+   is only shown to you as the owner, and can't be hidden from here; these rules catch the
+   versions that are drawn inside the page). */
+#MainMenu, footer, header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stAppDeployButton"],
+[data-testid="stDecoration"], [data-testid="stStatusWidget"], [data-testid="stMainMenu"], .stDeployButton,
+[data-testid="manage-app-button"], [class*="viewerBadge"], [class*="profileContainer"] {{ display: none !important; }}
 
-/* Page width and spacing */
-.block-container, [data-testid="stMainBlockContainer"] {{ max-width: 1100px; padding: 2.5rem 1.5rem 4rem 1.5rem; }}
-[data-testid="stVerticalBlock"] {{ gap: 0.75rem; }}
+/* The canvas: full width, 16px gutters */
+.block-container, [data-testid="stMainBlockContainer"] {{ max-width: 100%; padding: 8px 16px 6px 16px; }}
+[data-testid="stVerticalBlock"] {{ gap: {GAP}px; }}
+[data-testid="stHorizontalBlock"] {{ gap: {GAP}px; }}
 
-/* Type scale: hero 40 / section 20 / body 15 / labels 12 */
-.wx-top {{ font-size: 12px; color: {b.MUTED}; }}
-.wx-brand {{ color: {b.TEAL}; font-weight: 700; font-size: 15px; margin-right: 10px; }}
-.wx-badge {{ display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-top: 40px; }}
-.wx-verdict {{ font-size: 40px; line-height: 1.22; color: {b.INK}; margin: 14px 0 0 0; max-width: 860px; }}
-.wx-label {{ font-size: 12px; color: {b.MUTED}; }}
-.wx-h2 {{ color: {b.INK}; font-weight: 600; font-size: 20px; margin: 0 0 4px 0; }}
-.wx-h2-sub {{ color: {b.MUTED}; font-size: 15px; margin: 0 0 14px 0; }}
-.wx-body {{ font-size: 15px; line-height: 1.55; color: {b.MUTED}; }}
+/* Tiles: every visual sits in a white card */
+[class*="st-key-tile_"], .wx-tile {{ background: {b.CARD}; border-radius: 8px; padding: 14px 16px;
+   box-shadow: 0 1px 2px rgba(28,36,48,0.06), 0 2px 6px rgba(28,36,48,0.05); box-sizing: border-box; }}
+[class*="st-key-tile_"] {{ gap: 8px !important; }}
+/* Tiles in one row are the same height */
+[data-testid="stColumn"] > [data-testid="stVerticalBlock"] {{ height: 100%; }}
+[data-testid="stColumn"] [data-testid="stLayoutWrapper"]:has(> [class*="st-key-tile_"]) {{ flex: 1 1 auto; display: flex; flex-direction: column; }}
+[data-testid="stColumn"] [class*="st-key-tile_"] {{ flex: 1 1 auto; }}
+[class*="st-key-tile_"] [data-testid="stElementContainer"] {{ margin: 0; }}
+.wx-tt {{ display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px;
+          font-weight: 650; color: {b.NAVY}; line-height: 20px; }}
+.wx-tt small {{ font-size: 12px; font-weight: 400; color: {b.FAINT}; }}
+.wx-muted {{ color: {b.MUTED}; }}
 
-/* Sections are separated by whitespace and a thin line, not boxes */
-.wx-section {{ border-top: 1px solid {b.BORDER}; padding-top: 30px; margin-top: 34px; }}
+/* Top bar */
+.st-key-tile_topbar {{ padding: 10px 16px !important; }}
+.wx-brand {{ display: flex; align-items: center; gap: 12px; min-height: 40px; }}
+.wx-logo {{ width: 32px; height: 32px; border-radius: 8px; background: {b.TEAL}; color: #fff; font-weight: 700;
+           font-size: 17px; display: flex; align-items: center; justify-content: center; flex: none; }}
+.wx-brand-name {{ font-size: 16px; font-weight: 700; line-height: 19px; color: {b.NAVY}; }}
+.wx-brand-sub {{ font-size: 12px; line-height: 16px; color: {b.MUTED}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.wx-chip {{ display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 12px;
+           font-weight: 650; line-height: 18px; }}
+.wx-chip::before {{ content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }}
+.st-key-tile_topbar [data-testid="stWidgetLabel"] p {{ font-size: 12px; color: {b.MUTED}; }}
+.st-key-tile_topbar [data-baseweb="select"] > div {{ min-height: 36px; }}
+.st-key-tile_topbar [data-baseweb="select"] span {{ font-size: 14px; }}
 
-/* Hero number with its small 12-week chart */
-.wx-hero {{ display: flex; align-items: flex-end; gap: 24px; margin-top: 34px; flex-wrap: wrap; }}
-.wx-big {{ font-size: 56px; line-height: 1; color: {b.INK}; margin-top: 6px; }}
-.wx-mini {{ display: flex; align-items: flex-end; gap: 3px; height: 48px; padding-bottom: 6px; }}
-.wx-mini div {{ width: 8px; border-radius: 2px 2px 0 0; }}
-.wx-stats {{ font-size: 15px; color: {b.MUTED}; margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 22px; }}
-.wx-stats b {{ font-weight: 600; }}
-.wx-note {{ border-left: 3px solid {b.WARN}; padding: 3px 0 3px 14px; margin-top: 18px; max-width: 860px;
-           color: {b.MUTED}; font-size: 15px; line-height: 1.55; }}
+/* Tabs */
+[data-testid="stTabs"] [data-baseweb="tab-list"] {{ gap: 4px; }}
+[data-testid="stTabs"] button[data-baseweb="tab"] {{ height: 34px; padding: 0 14px; }}
+[data-testid="stTabs"] button[data-baseweb="tab"] p {{ font-size: 14px; font-weight: 600; }}
+[data-testid="stTabs"] [data-baseweb="tab-panel"] {{ padding-top: 12px; }}
+[data-testid="stTabs"] {{ margin-top: -6px; }}
 
-/* Numbered actions: number | coloured bar | text | what it's worth */
-.wx-action {{ display: grid; grid-template-columns: 40px 3px 1fr 220px; column-gap: 18px; padding: 22px 0; }}
-.wx-action + .wx-action {{ border-top: 1px solid {b.BORDER}; }}
-.wx-action-n {{ font-size: 30px; line-height: 1; color: {b.FAINT}; grid-column: 1; grid-row: 1 / span 2; }}
-.wx-action-bar {{ border-radius: 2px; grid-column: 2; grid-row: 1 / span 2; }}
-.wx-action-head {{ grid-column: 3; grid-row: 1; }}
-.wx-action-body {{ grid-column: 3; grid-row: 2; }}
-.wx-kind {{ font-size: 12px; font-weight: 600; }}
-.wx-action-title {{ font-size: 18px; font-weight: 600; color: {b.INK}; margin: 2px 0 6px 0; line-height: 1.35; }}
-.wx-todo {{ font-size: 15px; line-height: 1.55; color: {b.TEAL}; margin-top: 6px; }}
-.wx-worth {{ grid-column: 4; grid-row: 1 / span 2; text-align: right; }}
-.wx-worth .wx-serif {{ font-size: 34px; line-height: 1.1; color: {b.INK}; margin: 2px 0; }}
-.wx-good {{ font-size: 15px; line-height: 1.55; color: {b.MUTED}; margin-top: 10px; }}
+/* KPI cards */
+.wx-kpis {{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: {GAP}px; }}
+.wx-kpi {{ display: flex; flex-direction: column; gap: 3px; }}
+.wx-kpi-label {{ font-size: 13px; font-weight: 600; color: {b.MUTED}; }}
+.wx-kpi-row {{ display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }}
+.wx-kpi-value {{ font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; color: {b.NAVY}; white-space: nowrap; }}
+.wx-kpi-foot {{ font-size: 12px; color: {b.MUTED}; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }}
+.wx-delta {{ font-weight: 700; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }}
+.wx-note {{ color: {b.WARN_TEXT}; }}
+
+/* Action list */
+.wx-acts {{ display: flex; flex-direction: column; }}
+.wx-act {{ display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; column-gap: 10px; padding: 7px 0;
+          border-top: 1px solid {b.BORDER}; }}
+.wx-act:first-child {{ border-top: none; padding-top: 2px; }}
+.wx-act-n {{ width: 22px; height: 22px; border-radius: 50%; background: {b.TEAL}; color: #fff; font-size: 12px;
+            font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }}
+.wx-act-title {{ font-size: 14px; font-weight: 650; line-height: 20px; color: {b.NAVY}; }}
+.wx-act-text {{ font-size: 12.5px; line-height: 18px; color: {b.MUTED}; margin-top: 2px; display: -webkit-box;
+               -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }}
+.wx-act-do {{ color: {b.NAVY}; -webkit-line-clamp: 1; }}
+.wx-act-worth {{ text-align: right; font-size: 11px; color: {b.FAINT}; line-height: 14px; white-space: nowrap; }}
+.wx-act-worth b {{ display: block; font-size: 15px; line-height: 20px; color: {b.NAVY}; }}
+.wx-good {{ margin-top: 2px; padding: 8px 10px; border-radius: 6px; background: {b.UP_BG}; font-size: 12.5px;
+           line-height: 17px; color: {b.NAVY}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 .wx-good b {{ color: {b.UP}; }}
 
-/* Tables: thin lines only */
-.wx-table-wrap {{ overflow-x: auto; }}
-.wx-table {{ width: 100%; border-collapse: collapse; font-size: 15px; }}
-.wx-table th {{ text-align: left; color: {b.MUTED}; font-weight: 500; font-size: 12px;
-               padding: 10px 12px 10px 0; border-bottom: 1px solid {b.BORDER}; white-space: nowrap; }}
-.wx-table td {{ padding: 14px 12px 14px 0; border-bottom: 1px solid {b.BORDER}; color: {b.INK}; vertical-align: middle; }}
-.wx-table .r {{ text-align: right; white-space: nowrap; padding-right: 0; }}
-.wx-table .muted {{ color: {b.MUTED}; font-size: 13px; }}
-.wx-rank {{ color: {b.FAINT}; width: 28px; }}
-.wx-pill {{ display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px;
-           font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }}
+/* Tables */
+.wx-table {{ width: 100%; border-collapse: collapse; font-size: 13px; }}
+.wx-table th {{ text-align: left; color: {b.FAINT}; font-weight: 600; font-size: 12px; padding: 0 8px 6px 0;
+               border-bottom: 1px solid {b.BORDER}; white-space: nowrap; }}
+.wx-table td {{ padding: 5px 8px 5px 0; border-bottom: 1px solid {b.BORDER}; color: {b.NAVY}; vertical-align: middle; }}
+.wx-table tr:last-child td {{ border-bottom: none; }}
+.wx-table .r {{ text-align: right; white-space: nowrap; }}
+.wx-table th:last-child, .wx-table td:last-child {{ padding-right: 0; }}
+.wx-table .sub {{ color: {b.FAINT}; font-size: 11.5px; line-height: 15px; }}
+.wx-name {{ font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }}
+.wx-bar {{ position: relative; }}
+.wx-bar span {{ position: relative; z-index: 1; }}
+.wx-bar i {{ position: absolute; left: 0; top: 4px; bottom: 4px; background: {b.TEAL_LIGHT}; border-radius: 3px; }}
+.wx-empty {{ font-size: 13px; color: {b.MUTED}; padding: 12px 0; }}
 
-/* Expanders (data table, settings) */
-[data-testid="stExpander"] details {{ background: transparent; border: none; border-top: 1px solid {b.BORDER}; border-radius: 0; }}
-[data-testid="stExpander"] summary {{ color: {b.MUTED}; font-size: 15px; padding-left: 0; }}
-
-/* Phones */
+/* Smaller screens: KPI cards wrap; Streamlit stacks the columns by itself on phones */
+@media (max-width: 1200px) {{ .wx-kpis {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }} }}
 @media (max-width: 640px) {{
-  .block-container, [data-testid="stMainBlockContainer"] {{ padding: 1.5rem 1.1rem 3rem 1.1rem; }}
-  .wx-badge {{ margin-top: 26px; }}
-  .wx-verdict {{ font-size: 30px; }}
-  .wx-big {{ font-size: 44px; }}
-  .wx-action {{ grid-template-columns: 26px 3px 1fr; column-gap: 14px; }}
-  .wx-action-n {{ font-size: 24px; }}
-  .wx-action-n, .wx-action-bar {{ grid-row: 1 / span 3; }}
-  .wx-worth {{ grid-column: 3; grid-row: 2; text-align: left; margin: 4px 0 8px 0; }}
-  .wx-worth .wx-serif {{ font-size: 28px; }}
-  .wx-action-body {{ grid-row: 3; }}
+  .block-container, [data-testid="stMainBlockContainer"] {{ padding: 8px 10px 24px 10px; }}
+  .wx-kpis {{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }}
+  .wx-kpis > :first-child {{ grid-column: span 2; }}
+  .wx-kpi-value {{ font-size: 22px; line-height: 28px; }}
+  .wx-kpi-row svg, .wx-kpi-row img {{ width: 64px; }}
   .wx-hide-sm {{ display: none; }}
+  .wx-name {{ max-width: 140px; }}
+  .wx-good {{ white-space: normal; }}
 }}
 </style>
 """
@@ -200,37 +230,61 @@ def code_version() -> str:
 
 
 @st.cache_data(ttl=600, show_spinner="Reading and cleaning the sales data...")
-def load(source: str, version: float, code: str):  # 'version' and 'code' only make changes refresh the cache
-    clean = clean_data(read_data(source), verbose=False)
-    results = analyze(clean)
-    return clean, results
+def load(source: str, version: float, code: str) -> pd.DataFrame:  # 'version', 'code': refresh the cache
+    return clean_data(read_data(source), verbose=False)
+
+
+@st.cache_data(show_spinner=False)
+def sliced(clean: pd.DataFrame, week: pd.Timestamp, categories: tuple, customers: tuple):
+    """The sales rows the slicers keep (up to the end of the chosen week), and analyze() on them."""
+    rows = clean
+    if categories:
+        rows = rows[rows["category"].isin(categories)]
+    if customers:
+        rows = rows[rows["customer"].isin(customers)]
+    rows = rows[rows["date"] < week + pd.Timedelta(days=7)]
+    return rows, analyze(rows, week_start=week)
 
 
 @st.cache_data(show_spinner="Writing the summary...")
-def get_summary(results: dict, code: str):
-    return make_summary(results)
+def get_summary(results: dict, code: str, full_view: bool):
+    """The written insights. The full, latest view uses Gemini (the same text as the email);
+    sliced views use the instant template, so moving a slicer never waits on (or pays for) the AI."""
+    return make_summary(results) if full_view else {"insights": template_summary(results), "source": "template"}
+
+
+def weekly_metrics(rows: pd.DataFrame, weeks: pd.DatetimeIndex) -> pd.DataFrame:
+    """One row per week: sales, orders, average order and active customers (for the KPI sparklines).
+    Sales and orders are counted exactly like analyze.py (refunds reduce sales; sale lines = orders)."""
+    weekly = add_week_column(rows)
+    sales_rows = weekly[~weekly["is_refund"]]
+    out = pd.DataFrame(index=weeks)
+    out["sales"] = weekly.groupby("week")["amount"].sum().reindex(weeks, fill_value=0)
+    out["orders"] = sales_rows.groupby("week").size().reindex(weeks, fill_value=0)
+    out["aov"] = (out["sales"] / out["orders"].where(out["orders"] > 0)).fillna(0)
+    out["customers"] = sales_rows.groupby("week")["customer"].nunique().reindex(weeks, fill_value=0)
+    out["normal"] = out["sales"].shift(1).rolling(4).mean()  # the 4 weeks before each week
+    out["vs_normal"] = (out["sales"] / out["normal"] - 1) * 100
+    return out
 
 
 # ---------------------------------------------------------------------------
 # Charts: one shared Plotly style
 # ---------------------------------------------------------------------------
 
-LABEL_SIZE = 12   # the smallest text anywhere on the page
-CHART_TEXT = 13   # labels written on the charts
-
-
 def make_chart_template() -> go.layout.Template:
-    """Calm, uncluttered charts: no borders, only light horizontal lines, small grey labels."""
-    axis = dict(showline=False, zeroline=False, ticks="", tickfont=dict(size=LABEL_SIZE, color=b.MUTED),
-                title=dict(text=""), automargin=True)  # automargin: make room for the labels
+    """White tiles, Inter, no axis lines, the faintest gridlines, AED tooltips."""
+    axis = dict(showline=False, zeroline=False, ticks="", tickfont=dict(size=11, color=b.FAINT),
+                title=dict(text=""), automargin=True, showgrid=False)
     return go.layout.Template(layout=dict(
-        font=dict(family=b.DASHBOARD_FONT, size=LABEL_SIZE, color=b.MUTED),
-        colorway=[b.TEAL], showlegend=False,
-        margin=dict(l=4, r=12, t=24, b=8),
-        xaxis=dict(axis, showgrid=False),
-        yaxis=dict(axis, showgrid=True, gridcolor="#ECEAE4", gridwidth=1),
-        hoverlabel=dict(bgcolor=b.CARD, bordercolor=b.BORDER,
-                        font=dict(family=b.DASHBOARD_FONT, color=b.INK, size=LABEL_SIZE)),
+        font=dict(family=b.DASHBOARD_FONT, size=12, color=b.MUTED),
+        colorway=[b.TEAL, b.NAVY] + b.CATEGORY_COLOURS, showlegend=False,
+        paper_bgcolor=b.CARD, plot_bgcolor=b.CARD,
+        margin=dict(l=0, r=0, t=4, b=0), barcornerradius=3,
+        xaxis=axis, yaxis=dict(axis, gridcolor=b.GRIDLINE, gridwidth=1),
+        hoverlabel=dict(bgcolor=b.NAVY, bordercolor=b.NAVY,
+                        font=dict(family=b.DASHBOARD_FONT, color="#FFFFFF", size=12)),
+        legend=dict(font=dict(size=11, color=b.MUTED), bgcolor="rgba(0,0,0,0)"),
     ))
 
 
@@ -239,99 +293,140 @@ pio.templates.default = "weeklix"
 CHART_CONFIG = {"displayModeBar": False, "responsive": True}
 
 
-def finish(fig: go.Figure) -> go.Figure:
-    """Charts sit straight on the page (no card). Streamlit paints its own theme colour
-    behind charts unless the figure sets one itself, so we set the page colour here."""
-    fig.update_layout(template="weeklix", paper_bgcolor=b.BACKGROUND, plot_bgcolor=b.BACKGROUND)
+def show(fig: go.Figure) -> None:
+    fig.update_layout(template="weeklix", paper_bgcolor=b.CARD, plot_bgcolor=b.CARD)  # else Streamlit paints grey
+    st.plotly_chart(fig, config=CHART_CONFIG, theme=None, width="stretch")
+
+
+def week_text(day: pd.Timestamp) -> str:
+    return f"{day.day} {day:%b}"
+
+
+def trend_chart(metrics: pd.DataFrame, dip, height: int) -> go.Figure:
+    """Weekly sales bars (this week teal, a stock-out week amber) with the normal-week line."""
+    weeks = metrics.index[-12:]
+    m = metrics.loc[weeks]
+    labels = [week_text(w) for w in weeks]
+    dip_label = week_text(pd.Timestamp(f"{dip[0]} {weeks[-1].year}")) if dip else None
+    colours = [b.TEAL if i == len(weeks) - 1 else b.WARN if labels[i] == dip_label else b.GREY_BAR
+               for i in range(len(weeks))]
+    fig = go.Figure()
+    fig.add_trace(go.Bar(x=labels, y=m["sales"], name="Weekly sales", marker=dict(color=colours),
+                         customdata=[b.aed_short(v) for v in m["sales"]],
+                         hovertemplate="Week of %{x}<br><b>%{customdata}</b><extra></extra>"))
+    fig.add_trace(go.Scatter(x=labels, y=m["normal"], name="Normal week", mode="lines",
+                             line=dict(color=b.NAVY, width=2, dash="dot"), connectgaps=False,
+                             customdata=[b.aed_short(v) if pd.notna(v) else "" for v in m["normal"]],
+                             hovertemplate="Normal week<br><b>%{customdata}</b><extra></extra>"))
+    last = m["sales"].iloc[-1]
+    fig.add_annotation(x=labels[-1], y=last, text=f"<b>{b.aed_short(last)}</b>", showarrow=False, yanchor="bottom",
+                       yshift=4, font=dict(size=12, color=b.TEAL))
+    if dip_label in labels:
+        y = m["sales"].iloc[labels.index(dip_label)]
+        fig.add_annotation(x=dip_label, y=y, text=dip[1], showarrow=True, arrowhead=0, arrowwidth=1,
+                           arrowcolor=b.WARN, ax=-24, ay=-30, xanchor="right", yanchor="bottom",
+                           font=dict(size=11, color=b.WARN_TEXT), bgcolor="#FFFFFF")
+    top = max(m["sales"].max(), m["normal"].max(skipna=True) if m["normal"].notna().any() else 0) * 1.22
+    ticks = [top / 3 * i for i in range(4)]
+    fig.update_yaxes(range=[0, top], tickvals=ticks[1:], ticktext=[b.aed_short(t) for t in ticks[1:]], showgrid=True)
+    fig.update_layout(height=height, bargap=0.35, showlegend=True, hovermode="closest",
+                      legend=dict(orientation="h", x=1, xanchor="right", y=1.12, yanchor="bottom"),
+                      margin=dict(t=22))
     return fig
 
 
-def nice_ticks(top: float, count: int = 4) -> list:
-    """Round axis steps like 0, 10K, 20K, 30K... so the labels read 'AED 10K', not 'AED 9.87K'."""
-    raw = max(top, 1) / count                    # e.g. 48,000 / 4 = 12,000
-    magnitude = 10 ** math.floor(math.log10(raw))  # 10,000
-    step = next(m * magnitude for m in (1, 2, 2.5, 5, 10) if m * magnitude >= raw)  # 20,000
-    return [step * i for i in range(math.ceil(top / step) + 1)]  # 0, 20K, 40K, 60K
-
-
-def rgba(hex_colour: str, alpha: float) -> str:
-    h = hex_colour.lstrip("#")
-    return f"rgba({int(h[0:2], 16)},{int(h[2:4], 16)},{int(h[4:6], 16)},{alpha})"
-
-
-def trend_chart(labels: list, values: list, normal: float = None, dip=None, height: int = 320) -> go.Figure:
-    """Straight teal line with a soft fill, a dashed 'normal week' line, the current week
-    labelled, and (if there was one) the stock-out week labelled."""
-    ticks = nice_ticks(max(max(values), normal or 0) * 1.25)  # headroom for the labels
-    fig = go.Figure()
-    fig.add_trace(go.Scatter(
-        x=labels, y=values, mode="lines", line=dict(color=b.TEAL, width=2.5, shape="linear"),
-        fill="tozeroy", fillcolor=rgba(b.TEAL, 0.07),
-        customdata=[b.aed(v) for v in values], hovertemplate="Week of %{x}<br><b>%{customdata}</b><extra></extra>"))
-    fig.add_trace(go.Scatter(  # the current (last) week, highlighted
-        x=[labels[-1]], y=[values[-1]], mode="markers",
-        marker=dict(size=11, color=b.TEAL, line=dict(color=b.BACKGROUND, width=2.5)), hoverinfo="skip", cliponaxis=False))
-    # Its value, right-aligned and lifted above the line with a short leader line,
-    # so it never runs off the edge or sits on top of the line on a phone.
-    fig.add_annotation(x=labels[-1], y=values[-1], text=f"<b>{b.aed_short(values[-1])}</b>",
-                       showarrow=True, arrowhead=0, arrowwidth=1, arrowcolor=b.FAINT, ax=0, ay=-44,
-                       xanchor="right", yanchor="bottom", standoff=6,
-                       font=dict(color=b.INK, size=CHART_TEXT, family=b.DASHBOARD_FONT))
-    if dip and dip[0] in labels:  # e.g. ('23 Nov', 'Kawashi out of stock')
-        week, text = dip
-        fig.add_trace(go.Scatter(x=[week], y=[values[labels.index(week)]], mode="markers", hoverinfo="skip",
-                                 marker=dict(size=8, color=b.BACKGROUND, line=dict(color=b.WARN, width=2))))
-        fig.add_annotation(x=week, y=values[labels.index(week)], text=text, showarrow=False,  # left of the dip
-                           xanchor="right", yanchor="middle", xshift=-10,
-                           font=dict(color=b.WARN, size=CHART_TEXT, family=b.DASHBOARD_FONT))
-    if normal:
-        fig.add_hline(y=normal, line=dict(color="#A3A8B0", width=1.2, dash="dash"))
-    fig.update_yaxes(range=[0, ticks[-1]], tickvals=ticks, ticktext=[b.aed_short(t) if t else "" for t in ticks],
-                     tickfont=dict(size=CHART_TEXT))
-    # A little extra room on the right, so the label over the last point is never cut off.
-    fig.update_xaxes(tickangle=0, nticks=7, range=[-0.15, len(labels) - 0.75], tickfont=dict(size=CHART_TEXT))
-    fig.update_layout(height=height, hovermode="x")
-    return finish(fig)
-
-
-def change_text(now: float, before: float) -> str:
-    """'▲ 12%' in green, '▼ 30%' in red, for the end of a bar. 'was 0' if it sold nothing last week."""
+def change_label(now: float, before: float) -> str:
     if not before:
-        return f"<span style='color:{b.UP}'>was 0</span>"
-    pct = (now - before) / before * 100
-    if round(pct) == 0:
-        return f"<span style='color:{b.MUTED}'>no change</span>"
-    colour, arrow = (b.UP, "▲") if pct > 0 else (b.DOWN, "▼")
-    return f"<span style='color:{colour}'>{arrow} {abs(pct):.0f}%</span>"
+        return f"<span style='color:{b.FAINT}'>new</span>"
+    pct = (now - before) / abs(before) * 100
+    colour = b.FAINT if round(pct) == 0 else b.UP if pct > 0 else b.DOWN
+    arrow = "" if round(pct) == 0 else "▲ " if pct > 0 else "▼ "
+    return f"<span style='color:{colour}'>{arrow}{abs(pct):.0f}%</span>"
 
 
-def bar_chart(names: list, values: list, changes: list = None, highlight: int = 3) -> go.Figure:
-    """Horizontal bars: light grey, with the top few in teal, value labels (and changes) at the end."""
-    rows = sorted(zip(names, values, changes or [""] * len(names)), key=lambda p: p[1])  # biggest at the top
-    names, values, changes = [p[0] for p in rows], [p[1] for p in rows], [p[2] for p in rows]
-    colours = [b.TEAL if i >= len(values) - highlight else b.GREY_BAR for i in range(len(values))]
-    labels = [f"{b.aed_short(v)}" + (f"&nbsp;&nbsp;{c}" if c else "") for v, c in zip(values, changes)]
+def products_chart(now: pd.Series, before: pd.Series, height: int) -> go.Figure:
+    """Top products this week as horizontal bars, with the change on last week at the end."""
+    rows = now.sort_values().tail(8)
+    labels = [f"<b>{b.aed_short(v)}</b>  {change_label(v, before.get(p, 0))}" for p, v in rows.items()]
     fig = go.Figure(go.Bar(
-        x=values, y=names, orientation="h", marker=dict(color=colours, line=dict(width=0)),
-        text=labels, textposition="outside", cliponaxis=False, width=0.6,
-        textfont=dict(size=LABEL_SIZE, color=b.MUTED),
-        customdata=[b.aed(v) for v in values], hovertemplate="%{y}<br><b>%{customdata}</b><extra></extra>"))
-    fig.update_xaxes(visible=False, range=[0, max(values) * (2.0 if changes and any(changes) else 1.5)])
-    fig.update_yaxes(showgrid=False, tickfont=dict(size=13, color=b.INK), ticksuffix="  ")
-    fig.update_layout(height=36 * len(values) + 30, bargap=0.3, margin=dict(t=8))
-    return finish(fig)
+        x=rows.values, y=[br.short_name(p) for p in rows.index], orientation="h", marker=dict(color=b.TEAL),
+        text=labels, textposition="outside", cliponaxis=False, width=0.66, textfont=dict(size=11, color=b.NAVY),
+        customdata=[[p, b.aed_short(v), b.aed_short(before.get(p, 0))] for p, v in rows.items()],
+        hovertemplate="%{customdata[0]}<br><b>%{customdata[1]}</b> this week<br>%{customdata[2]} last week<extra></extra>"))
+    fig.update_xaxes(visible=False, range=[0, (rows.max() or 1) * 1.7])
+    fig.update_yaxes(tickfont=dict(size=11.5, color=b.NAVY), ticksuffix=" ")
+    fig.update_layout(height=height, bargap=0.3)
+    return fig
 
 
-def sparkline(values: list, colour: str, width: int = 110, height: int = 30) -> str:
-    """A tiny line chart (no axes), for table rows."""
-    top, low = max(values), min(values)
+def category_donut(categories: dict, total: float, height: int) -> go.Figure:
+    """Sales by category: the top 5 in fixed colours, the rest folded into 'Other' (grey)."""
+    items = sorted(categories.items(), key=lambda kv: kv[1], reverse=True)
+    items = [(c, v) for c, v in items if v > 0]
+    top, rest = items[:5], sum(v for _, v in items[5:])
+    names = [c for c, _ in top] + (["Other"] if rest > 0 else [])
+    values = [v for _, v in top] + ([rest] if rest > 0 else [])
+    colours = b.CATEGORY_COLOURS[:len(top)] + ([b.OTHER_COLOUR] if rest > 0 else [])
+    share = [v / (sum(values) or 1) * 100 for v in values]
+    fig = go.Figure(go.Pie(
+        labels=[f"{n}  <b>{b.aed_short(v)}</b>  <span style='color:{b.FAINT}'>{s:.0f}%</span>"
+                for n, v, s in zip(names, values, share)],
+        values=values, hole=0.68, sort=False, direction="clockwise",
+        marker=dict(colors=colours, line=dict(color="#FFFFFF", width=2)), textinfo="none",
+        customdata=[[n, b.aed_short(v), f"{s:.0f}%"] for n, v, s in zip(names, values, share)],
+        hovertemplate="%{customdata[0]}<br><b>%{customdata[1]}</b> · %{customdata[2]}<extra></extra>",
+        domain=dict(x=[0, 0.46])))
+    fig.add_annotation(x=0.23, y=0.5, xref="paper", yref="paper", showarrow=False, xanchor="center", yanchor="middle",
+                       text=f"<b style='font-size:17px;color:{b.NAVY}'>{b.aed_short(total)}</b><br>"
+                            f"<span style='font-size:11px;color:{b.FAINT}'>this week</span>")
+    fig.update_layout(height=height, showlegend=True,
+                      legend=dict(x=0.5, xanchor="left", y=0.5, yanchor="middle", font=dict(size=11.5, color=b.NAVY),
+                                  itemclick=False, itemdoubleclick=False))
+    return fig
+
+
+def heatmap(product_weeks: pd.DataFrame, height: int) -> go.Figure:
+    """Product x week. Each cell = that week's sales as a share of the product's own 12-week average:
+    red = far below normal (a stock-out is 0%), grey = normal, teal = above normal."""
+    data = product_weeks.iloc[:, -12:]
+    data = data.loc[data.sum(axis=1).sort_values(ascending=False).index]
+    usual = data.mean(axis=1).where(lambda s: s > 0)
+    index = data.div(usual, axis=0).fillna(0).clip(upper=2)
+    weeks = [week_text(w) for w in data.columns]
+    names = [br.short_name(p) for p in data.index]
+    text = [["out" if v <= 0 else "" for v in row] for row in data.values]
+    hover = [[[p, b.aed_short(v), f"{v / u * 100:.0f}%" if u and u == u else "n/a"]
+              for v in row] for p, row, u in zip(data.index, data.values, usual.values)]
+    fig = go.Figure(go.Heatmap(
+        z=index.values, x=weeks, y=names, zmin=0, zmax=2, xgap=2, ygap=2,
+        # Within about ±30% of usual stays grey, so only real drops (and stock-outs) stand out.
+        colorscale=[[0, b.DOWN], [0.2, "#E59D91"], [0.36, "#F2F3F4"], [0.66, "#F2F3F4"], [0.85, "#A9CFCB"], [1, b.TEAL]],
+        text=text, texttemplate="%{text}", textfont=dict(size=10, color="#FFFFFF"),
+        customdata=hover, showscale=False,
+        hovertemplate="%{customdata[0]}<br>Week of %{x}: <b>%{customdata[1]}</b><br>"
+                      "%{customdata[2]} of its usual week<extra></extra>"))
+    fig.update_yaxes(autorange="reversed", tickfont=dict(size=11, color=b.NAVY), ticksuffix=" ",
+                     tickmode="array", tickvals=names)  # every product named, even on a phone
+    fig.update_xaxes(side="top", tickfont=dict(size=10.5, color=b.FAINT))
+    fig.update_layout(height=height)
+    return fig
+
+
+def sparkline(values, colour: str = b.TEAL, width: int = 96, height: int = 30, fill: bool = True) -> str:
+    """A tiny line chart (no axes) as an <img>, for KPI cards and table rows."""
+    values = [float(v) if pd.notna(v) else None for v in values]
+    points = [(i, v) for i, v in enumerate(values) if v is not None]
+    if len(points) < 2:
+        return ""
+    top, low = max(v for _, v in points), min(v for _, v in points)
     span = (top - low) or 1
-    points = [(i * (width - 6) / max(len(values) - 1, 1) + 3,
-               height - 4 - (v - low) / span * (height - 8)) for i, v in enumerate(values)]
-    path = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
-    x_end, y_end = points[-1]
+    xy = [(i * (width - 6) / (len(values) - 1) + 3, height - 4 - (v - low) / span * (height - 8)) for i, v in points]
+    path = " ".join(f"{x:.1f},{y:.1f}" for x, y in xy)
+    area = (f'<polygon points="{xy[0][0]:.1f},{height} {path} {xy[-1][0]:.1f},{height}" fill="{colour}" '
+            f'fill-opacity="0.10"/>' if fill else "")
+    x_end, y_end = xy[-1]
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">'
-           f'<polyline points="{path}" fill="none" stroke="{colour}" stroke-width="1.8" '
+           f'{area}<polyline points="{path}" fill="none" stroke="{colour}" stroke-width="1.6" '
            f'stroke-linejoin="round" stroke-linecap="round"/>'
            f'<circle cx="{x_end:.1f}" cy="{y_end:.1f}" r="2.6" fill="{colour}"/></svg>')
     # Streamlit removes raw <svg> tags for safety, so we show it as a small image instead.
@@ -340,178 +435,306 @@ def sparkline(values: list, colour: str, width: int = 110, height: int = 30) -> 
 
 
 # ---------------------------------------------------------------------------
-# HTML pieces (same content as the email)
+# HTML pieces
 # ---------------------------------------------------------------------------
 
-def pill_html(p: dict) -> str:
-    return (f'<span class="wx-pill" style="background:{p["background"]};color:{p["colour"]};">'
-            f'{esc(p["text"])}</span>')
+def pct_of(new: float, old: float):
+    return None if not old else round((new - old) / abs(old) * 100, 1)
 
 
-def hero_html(results: dict, verdict: dict, warning) -> str:
-    """Status badge, the verdict sentence, the big sales number with its 12-week mini chart."""
-    colour = b.STATUS_COLOURS[verdict["status"]]
-    weeks = b.last_weeks(results)
-    top = max(weeks) or 1
-    bars = "".join(f'<div style="height:{max(v / top * 42, 2):.0f}px;background:'
-                   f'{b.TEAL if i == len(weeks) - 1 else "#C9DCDA"}" title="{esc(b.aed(v))}"></div>'
-                   for i, v in enumerate(weeks))
-    stats = "".join(f'<span>{esc(label)} <b style="color:{c}" class="wx-num">{esc(value)}</b></span>'
-                    for label, value, c in b.hero_stats(results))
-    return (f'<div class="wx-badge" style="background:{b.PILL_BACKGROUND[colour]};color:{colour}">'
-            f'&#9679;&nbsp;{esc(verdict["label"])}</div>'
-            f'<div class="wx-verdict wx-serif">{esc(verdict["sentence"])}</div>'
-            f'<div class="wx-hero"><div><div class="wx-label">Sales this week</div>'
-            f'<div class="wx-big wx-serif">{esc(b.aed(results["total_sales"]))}</div></div>'
-            f'<div><div class="wx-mini" title="Last {len(weeks)} weeks">{bars}</div>'
-            f'<div class="wx-label">Last {len(weeks)} weeks</div></div></div>'
-            f'<div class="wx-stats">{stats}</div>'
-            + (f'<div class="wx-note">{esc(warning)}</div>' if warning else ""))
+def delta_html(pct, against: str = "vs last week") -> str:
+    """'▲ 58%' in a green pill (or ▼ red), then 'vs last week'."""
+    if pct is None:
+        return f'<span class="wx-muted">no {against.replace("vs ", "")} to compare</span>'
+    colour, background = b.change_colours(pct)
+    arrow = "" if round(pct) == 0 else "▲ " if pct > 0 else "▼ "
+    return (f'<span class="wx-delta" style="color:{colour};background:{background}">{arrow}{abs(pct):.0f}%</span>'
+            f'<span>{esc(against)}</span>')
+
+
+def kpi_card(label: str, value: str, foot: str, spark: str) -> str:
+    return (f'<div class="wx-tile wx-kpi"><div class="wx-kpi-label">{esc(label)}</div>'
+            f'<div class="wx-kpi-row"><div class="wx-kpi-value">{esc(value)}</div>{spark}</div>'
+            f'<div class="wx-kpi-foot">{foot}</div></div>')
+
+
+def kpis_html(r: dict, metrics: pd.DataFrame) -> str:
+    last12 = metrics.iloc[-12:]
+    context = br.last_week_context(r)
+    note = f' <span class="wx-note">· last week was {esc(context)}</span>' if context else ""
+    pct = r["change_vs_4_week_average_pct"]
+    customers_now, customers_before = (int(metrics["customers"].iloc[-1]),
+                                       int(metrics["customers"].iloc[-2]) if len(metrics) > 1 else 0)
+    normal_colour = b.change_colours(pct)[0] if pct is not None else b.MUTED
+    cards = [
+        kpi_card("Sales this week", b.aed(r["total_sales"]), delta_html(r["sales_change_pct"]) + note,
+                 sparkline(last12["sales"])),
+        kpi_card("vs normal week", b.signed_pct(pct) if pct is not None else "n/a",
+                 f'<span>Normal week <b style="color:{b.NAVY}">{esc(b.aed(r["average_previous_4_weeks"]))}</b></span>',
+                 sparkline(last12["vs_normal"], normal_colour)),
+        kpi_card("Orders", f'{r["orders"]:,}', delta_html(pct_of(r["orders"], r["previous_week_orders"])),
+                 sparkline(last12["orders"])),
+        kpi_card("Average order", b.aed(r["average_order_value"]),
+                 delta_html(pct_of(r["average_order_value"], r["previous_average_order_value"])),
+                 sparkline(last12["aov"])),
+        kpi_card("Active customers", f"{customers_now:,}", delta_html(pct_of(customers_now, customers_before)),
+                 sparkline(last12["customers"])),
+    ]
+    return f'<div class="wx-kpis">{"".join(cards)}</div>'
+
+
+def title_html(title: str, note: str = "") -> str:
+    return f'<div class="wx-tt"><span>{esc(title)}</span><small>{note}</small></div>'
 
 
 def actions_html(plan: dict) -> str:
-    """'3 things to do this week', numbered, each with what it's worth."""
     rows = ""
     for n, a in enumerate(plan["actions"], start=1):
-        colour = b.INSIGHT_COLOURS[a["kind"]]
-        detail = a["detail"] if a["heading"] == a["title"] else f'{a["title"]}. {a["detail"]}'
-        worth = (f'<div class="wx-label">Worth about</div><div class="wx-serif">{esc(b.aed(a["worth"]))}</div>'
-                 f'<div class="wx-label">{esc(a["worth_label"])}</div>') if a["worth"] else ""
-        rows += (f'<div class="wx-action"><div class="wx-action-n wx-serif">{n}</div>'
-                 f'<div class="wx-action-bar" style="background:{colour}"></div>'
-                 f'<div class="wx-action-head"><div class="wx-kind" style="color:{colour}">{b.INSIGHT_LABELS[a["kind"]]}</div>'
-                 f'<div class="wx-action-title">{esc(a["heading"])}</div></div>'
-                 f'<div class="wx-worth">{worth}</div>'
-                 f'<div class="wx-action-body"><div class="wx-body wx-num">{esc(detail)}</div>'
-                 f'<div class="wx-todo"><strong>What to do:</strong> {esc(a["action"])}</div></div></div>')
-    good = (f'<div class="wx-good wx-num"><b>Good news.</b> {esc(plan["good_news"])}</div>'
-            if plan["good_news"] else "")
-    return (f'<div class="wx-section"><div class="wx-h2">{esc(br.actions_heading(len(plan["actions"])))}</div>'
-            f'<div class="wx-h2-sub">Ranked by what they are worth to you.</div>{rows}{good}</div>')
+        worth = (f'<div class="wx-act-worth">Worth about<b>{esc(b.aed(a["worth"]))}</b>/week</div>'
+                 if a["worth"] else '<div></div>')
+        rows += (f'<div class="wx-act"><div class="wx-act-n">{n}</div><div>'
+                 f'<div class="wx-act-title">{esc(a["heading"])}</div>'
+                 f'<div class="wx-act-text" title="{esc(a["detail"])}">{esc(a["detail"])}</div>'
+                 f'<div class="wx-act-text wx-act-do" title="{esc(a["action"])}"><b>What to do:</b> {esc(a["action"])}</div>'
+                 f'</div>{worth}</div>')
+    if not rows:
+        rows = '<div class="wx-empty">Nothing urgent in this view. Enjoy the week.</div>'
+    return f'<div class="wx-acts">{rows}</div>'
 
 
-def heading(title: str, subtitle: str = "") -> None:
-    st.html(f'<div class="wx-section"><div class="wx-h2">{esc(title)}</div>'
-            + (f'<div class="wx-h2-sub">{esc(subtitle)}</div>' if subtitle else "") + '</div>')
+def customers_table(rows: list, total: float, compact: bool = True) -> str:
+    """Customers with data bars behind their sales."""
+    if not rows:
+        return '<div class="wx-empty">No sales in this view.</div>'
+    top = max(c["sales"] for c in rows) or 1
+    body = ""
+    for n, c in enumerate(rows, start=1):
+        width = max(c["sales"], 0) / top * 100
+        change = (f'<td class="r wx-hide-sm">{change_label(c["sales"], c.get("before", 0))}</td>'
+                  if not compact else "")
+        body += (f'<tr><td class="wx-muted" style="width:18px">{n}</td><td><div class="wx-name">{esc(c["customer"])}</div></td>'
+                 f'<td class="wx-bar" style="width:42%"><i style="width:{width:.0f}%"></i>'
+                 f'<span><b>{esc(b.aed(c["sales"]))}</b></span></td>'
+                 f'<td class="r">{c["orders"]}</td>{change}'
+                 f'<td class="r wx-muted">{c["sales"] / (total or 1) * 100:.0f}%</td></tr>')
+    extra = '<th class="r wx-hide-sm">vs last wk</th>' if not compact else ""
+    return (f'<table class="wx-table"><thead><tr><th></th><th>Customer</th><th>Sales</th>'
+            f'<th class="r">Orders</th>{extra}<th class="r">Share</th></tr></thead><tbody>{body}</tbody></table>')
+
+
+def movers_table(r: dict, product_weeks: pd.DataFrame) -> str:
+    """Products growing / falling over 4 weeks (from analyze.py), with a 12-week sparkline."""
+    moving = ([(p, "up") for p in r["growing_over_last_4_weeks"]]
+              + [(p, "down") for p in r["declining_over_last_4_weeks"]])
+    if not moving:
+        return ('<div class="wx-empty">No product moved 20% and AED 1,000 or more over the last 4 weeks '
+                'in this view.</div>')
+    body = ""
+    for p, direction in moving:
+        colour, background = (b.UP, b.UP_BG) if direction == "up" else (b.DOWN, b.DOWN_BG)
+        who = p.get("offer_to") or p.get("lost_customers") or {}
+        names = ", ".join(c["customer"] for c in who.get("customers", []))
+        verb = "Offer to" if direction == "up" else "Call"
+        arrow = "▲" if direction == "up" else "▼"
+        series = product_weeks.loc[p["product"]].values[-12:] if p["product"] in product_weeks.index else []
+        body += (f'<tr><td><div class="wx-name">{esc(p["product"])}</div>'
+                 + (f'<div class="sub wx-name">{verb}: {esc(names)}</div>' if names else "")
+                 + f'</td><td><span class="wx-delta" style="color:{colour};background:{background}">'
+                 f'{arrow} {abs(p["change_pct"]):.0f}%</span></td>'
+                 f'<td class="wx-hide-sm">{sparkline(series, colour, width=90, height=26, fill=False)}</td>'
+                 f'<td class="r"><b>{esc(b.aed(p["last_4_weeks"]))}</b><div class="sub">was {esc(b.aed(p["previous_4_weeks"]))}</div></td></tr>')
+    return (f'<table class="wx-table"><thead><tr><th>Product</th><th>4 weeks</th><th class="wx-hide-sm">12 weeks</th>'
+            f'<th class="r">Last 4 weeks</th></tr></thead><tbody>{body}</tbody></table>')
+
+
+def tile(key: str):
+    """A white tile (styled by the CSS above through its key)."""
+    return st.container(key=f"tile_{key}")
+
+
+def week_range(day: pd.Timestamp) -> str:
+    end = day + pd.Timedelta(days=6)
+    return f"{week_text(day)} – {week_text(end)} {end.year}"
 
 
 # ---------------------------------------------------------------------------
 # Page
 # ---------------------------------------------------------------------------
 
-# The data source is chosen in "Settings" at the BOTTOM of the page (clients don't need it),
-# but it is needed here at the TOP, so we read the remembered value from session_state.
+# The data source is chosen in "Settings" (only shown with ?settings=1 in the address, so
+# clients never see it), but it is needed here at the TOP, so we read it from session_state.
 st.session_state.setdefault("data_source", DEFAULT_SOURCE)
 try:
     source = resolve_source(st.session_state["data_source"])
-    clean, results = load(source, file_version(source), code_version())
+    clean = load(source, file_version(source), code_version())
     load_error = None
 except Exception as error:
     load_error = str(error)
 
+business = b.business_name()
+
 if load_error is None:
-    summary = get_summary(results, code_version())
-    plan = br.action_plan(results, summary)
+    # --- Top bar: logo, business, slicers -------------------------------------------------
+    latest = latest_full_week(clean)
+    first = clean["date"].min().to_period("W-SUN").start_time
+    all_weeks = list(pd.date_range(first, latest, freq="7D"))
+    week_options = all_weeks[4:][::-1] or all_weeks[::-1]  # weeks with 4 weeks before them, newest first
+
+    with st.container(key="tile_topbar"):
+        brand_col, week_col, cat_col, cust_col = st.columns([2.6, 1.2, 1.4, 1.4], vertical_alignment="center")
+        brand_slot = brand_col.empty()
+        week = week_col.selectbox("Week", week_options, format_func=lambda w: f"Week: {week_range(w)}",
+                                  key="week", label_visibility="collapsed")
+        categories = tuple(cat_col.multiselect("Category", sorted(clean["category"].unique()), key="categories",
+                                               placeholder="Category: All", label_visibility="collapsed"))
+        customers = tuple(cust_col.multiselect("Customer", sorted(clean["customer"].unique()), key="customers",
+                                               placeholder="Customer: All", label_visibility="collapsed"))
+
+    rows, results = sliced(clean, week, categories, customers)
+    full_view = week == latest and not categories and not customers
+    plan = br.action_plan(results, get_summary(results, code_version(), full_view))
     verdict = br.verdict(results, plan)
-    business = b.business_name("")
+    status = verdict["status"]
+    scope = "All sales" if not (categories or customers) else "Filtered: " + ", ".join(categories + customers)
+    brand_slot.html(
+        f'<div class="wx-brand"><div class="wx-logo">W</div><div style="min-width:0">'
+        f'<div class="wx-brand-name">{esc(business)} <span class="wx-chip" style="margin-left:6px;'
+        f'color:{b.text_colour(b.STATUS_COLOURS[status])};background:{b.STATUS_BACKGROUNDS[status]}">'
+        f'{esc(verdict["label"])}</span></div>'
+        f'<div class="wx-brand-sub" title="{esc(verdict["sentence"])}">Weeklix weekly report · {esc(scope)}</div>'
+        f'</div></div>')
 
-    # --- Hero: who and when, the verdict, the one big number --------------------------
-    st.html(f'<div class="wx-top"><span class="wx-brand">Weeklix</span>{esc(b.week_label(results))}'
-            f'{(" &middot; " + esc(business)) if business else ""}</div>'
-            + hero_html(results, verdict, b.warning_text(results)))
+    # Shared tables for the tabs
+    weekly = add_week_column(rows)
+    weeks_index = pd.DatetimeIndex(pd.date_range(weekly["week"].min(), week, freq="7D")) if len(weekly) else \
+        pd.DatetimeIndex([week])
+    metrics = weekly_metrics(rows, weeks_index)
+    product_weeks = (weekly.pivot_table(index="product", columns="week", values="amount", aggfunc="sum", fill_value=0)
+                     .reindex(columns=weeks_index, fill_value=0))
+    this_week = weekly[weekly["week"] == week]
+    last_week = weekly[weekly["week"] == week - pd.Timedelta(days=7)]
+    products_now = this_week.groupby("product")["amount"].sum()
+    products_before = last_week.groupby("product")["amount"].sum()
 
-    # --- The actions, ranked by what they're worth (same as the email) -------------------
-    st.html(actions_html(plan))
+    overview, products_tab, customers_tab, data_tab = st.tabs(["Overview", "Products", "Customers", "Data"])
 
-    # --- Sales trend ---------------------------------------------------------------
-    labels = list(results["weekly_totals"].keys())
-    values = list(results["weekly_totals"].values())
-    heading("Sales trend", f"Weekly sales. The dashed line is a normal week "
-                           f"(average of the previous 4 weeks: {b.aed(results['average_previous_4_weeks'])}).")
-    st.plotly_chart(trend_chart(labels, values, results["average_previous_4_weeks"], br.stock_out_dip(results)),
-                    config=CHART_CONFIG, theme=None, width="stretch")
+    # --- Overview: one screen ---------------------------------------------------------------
+    with overview:
+        st.html(kpis_html(results, metrics))
 
-    # --- Products and categories this week -------------------------------------------
-    weekly = add_week_column(clean)
-    this_week_start = pd.Timestamp(results["week_start"])
-    this_week = weekly[weekly["week"] == this_week_start]
-    last_week = weekly[weekly["week"] == this_week_start - pd.Timedelta(days=7)]
-    products = this_week.groupby("product")["amount"].sum().sort_values(ascending=False).head(8)
-    before = last_week.groupby("product")["amount"].sum()
-    changes = [change_text(products[p], before.get(p, 0)) for p in products.index]
+        left, right = st.columns([2, 1])
+        with left, tile("trend"):
+            st.html(title_html("Sales trend", f"Last {min(len(metrics), 12)} weeks · normal week = average of the 4 weeks before"))
+            show(trend_chart(metrics, br.stock_out_dip(results), height=214))
+        with right, tile("actions"):
+            st.html(title_html(br.actions_heading(len(plan["actions"])), "ranked by what each is worth"))
+            st.html(actions_html(plan))
 
-    left, right = st.columns([3, 2], gap="large")
-    with left:
-        heading("Top products this week", "Top 3 in teal, with the change vs last week")
-        st.plotly_chart(bar_chart(list(products.index), list(products.values), changes),
-                        config=CHART_CONFIG, theme=None, width="stretch")
-    with right:
-        heading("Sales by category", "Top 3 in teal")
-        if list(results["category_sales"]) == ["Uncategorized"]:
-            st.html(f'<div class="wx-body">This sheet has no category column, so there is no category split.</div>')
-        else:
-            st.plotly_chart(bar_chart(list(results["category_sales"]), list(results["category_sales"].values())),
-                            config=CHART_CONFIG, theme=None, width="stretch")
+        c1, c2, c3 = st.columns(3)
+        with c1, tile("products"):
+            st.html(title_html("Top products", "this week · change vs last week"))
+            if len(products_now):
+                show(products_chart(products_now, products_before, height=172))
+            else:
+                st.html('<div class="wx-empty">No sales in this view.</div>')
+        with c2, tile("categories"):
+            st.html(title_html("Sales by category", "this week"))
+            if results["category_sales"] and list(results["category_sales"]) != ["Uncategorized"]:
+                show(category_donut(results["category_sales"], results["total_sales"], height=172))
+            else:
+                st.html('<div class="wx-empty">No category split in this view.</div>')
+        with c3, tile("customers"):
+            st.html(title_html("Top customers", "this week"))
+            st.html(customers_table(results["top_customers"], results["total_sales"]))
 
-    # --- Growing and falling: table with sparklines -------------------------------------
-    moving = ([(p, "up") for p in results["growing_over_last_4_weeks"]]
-              + [(p, "down") for p in results["declining_over_last_4_weeks"]])
-    product_weeks = (weekly.pivot_table(index="product", columns="week", values="amount",
-                                        aggfunc="sum", fill_value=0)
-                     .reindex(columns=pd.date_range(weekly["week"].min(), this_week_start, freq="7D"),
-                              fill_value=0))
-    if moving:
-        heading("Growing and falling", "Last 4 weeks compared with the 4 weeks before. "
-                                       "Only changes of 20%+ and AED 1,000+ are shown.")
-        rows = ""
-        for p, direction in moving:
-            colour = b.UP if direction == "up" else b.DOWN
-            who = p.get("offer_to") or p.get("lost_customers") or {}
-            names = ", ".join(c["customer"] for c in who.get("customers", []))
-            verb = "Offer to" if direction == "up" else "Call"
-            rows += (f'<tr><td><div style="font-weight:600">{esc(p["product"])}</div>'
-                     + (f'<div class="muted">{verb}: {esc(names)}</div>' if names else "")
-                     + f'</td><td>{pill_html(b.pill(p["change_pct"], ""))}</td>'
-                     f'<td class="wx-hide-sm">{sparkline(list(product_weeks.loc[p["product"]].values), colour)}</td>'
-                     f'<td class="r">{b.aed(p["last_4_weeks"])}'
-                     f'<div class="muted">was {b.aed(p["previous_4_weeks"])}</div></td></tr>')
-        st.html(f'<div class="wx-table-wrap"><table class="wx-table"><thead><tr>'
-                f'<th>Product</th><th>Change</th><th class="wx-hide-sm">Last 12 weeks</th>'
-                f'<th class="r">Last 4 weeks</th></tr></thead><tbody>{rows}</tbody></table></div>')
+        c1, c2 = st.columns([3, 2])
+        with c1, tile("heatmap"):
+            st.html(title_html("Product × week", "each week vs the product's usual week · "
+                               f"<span style='color:{b.DOWN}'>■</span> below "
+                               f"<span style='color:{b.TEAL}'>■</span> above · “out” = no sales"))
+            show(heatmap(product_weeks, height=186))
+        with c2, tile("movers"):
+            st.html(title_html("Growing and falling", "last 4 weeks vs the 4 before"))
+            st.html(movers_table(results, product_weeks))
 
-    # --- Top customers: ranked table ------------------------------------------------------
-    heading("Top customers this week")
-    total = results["total_sales"] or 1
-    rows = "".join(
-        f'<tr><td class="wx-rank">{n}</td><td style="font-weight:500">{esc(c["customer"])}</td>'
-        f'<td class="r">{b.aed(c["sales"])}</td><td class="r">{c["orders"]}</td>'
-        f'<td class="r wx-hide-sm" style="color:{b.MUTED}">{c["sales"] / total * 100:.0f}%</td></tr>'
-        for n, c in enumerate(results["top_customers"], start=1))
-    st.html(f'<div class="wx-table-wrap"><table class="wx-table"><thead><tr>'
-            f'<th></th><th>Customer</th><th class="r">Sales</th><th class="r">Orders</th>'
-            f'<th class="r wx-hide-sm">Share of week</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    # --- Products ---------------------------------------------------------------------------------
+    with products_tab:
+        left, right = st.columns([3, 2])
+        with left, tile("product_table"):
+            st.html(title_html("All products", "this week"))
+            table = pd.DataFrame({
+                "Product": product_weeks.index,
+                "Category": [clean.loc[clean["product"] == p, "category"].iloc[0] for p in product_weeks.index],
+                "This week": product_weeks[week].values,
+                "Last week": products_before.reindex(product_weeks.index, fill_value=0).values,
+                "Usual week": product_weeks.iloc[:, -13:-1].mean(axis=1).values if product_weeks.shape[1] > 1 else 0,
+                "Last 12 weeks": [list(v) for v in product_weeks.iloc[:, -12:].values],
+            }).sort_values("This week", ascending=False)
+            table["vs last week"] = [pct_of(n, o) for n, o in zip(table["This week"], table["Last week"])]
+            top_value = float(table["This week"].max() or 1)
+            st.dataframe(
+                table, hide_index=True, width="stretch", height=460,
+                column_order=["Product", "Category", "This week", "vs last week", "Last week", "Usual week", "Last 12 weeks"],
+                column_config={
+                    "This week": st.column_config.ProgressColumn(format="AED %.0f", min_value=0, max_value=top_value),
+                    "Last week": st.column_config.NumberColumn(format="AED %.0f"),
+                    "Usual week": st.column_config.NumberColumn(format="AED %.0f"),
+                    "vs last week": st.column_config.NumberColumn(format="%+.0f%%"),
+                    "Last 12 weeks": st.column_config.BarChartColumn(color=b.TEAL),
+                })
+        with right, tile("product_one"):
+            st.html(title_html("One product, week by week"))
+            names = list(product_weeks.index) or sorted(clean["product"].unique())
+            chosen = st.selectbox("Product", names, label_visibility="collapsed", key="product_pick")
+            one = metrics.copy()
+            one["sales"] = product_weeks.loc[chosen] if chosen in product_weeks.index else 0
+            one["normal"] = one["sales"].shift(1).rolling(4).mean()
+            show(trend_chart(one, None, height=380))
 
-    refunds = (f"Refunds this week: {results['refunds_count']} ({b.aed(abs(results['refunds_amount']))}). "
-               f"Across all weeks: {results['refunds_all_weeks_count']} "
-               f"({b.aed(abs(results['refunds_all_weeks_amount']))}).")
-    st.html(f'<div class="wx-label" style="margin-top:6px">{refunds}</div>')
+    # --- Customers --------------------------------------------------------------------------------
+    with customers_tab:
+        left, right = st.columns([3, 2])
+        with left, tile("customer_table"):
+            st.html(title_html("Customers", "this week, with the change vs last week"))
+            sales_rows = this_week[~this_week["is_refund"]]
+            per = (this_week.groupby("customer")["amount"].sum().to_frame("sales")
+                   .join(sales_rows.groupby("customer").size().rename("orders")).fillna(0)
+                   .sort_values("sales", ascending=False))
+            before = last_week.groupby("customer")["amount"].sum()
+            rows_list = [{"customer": c, "sales": float(v["sales"]), "orders": int(v["orders"]),
+                          "before": float(before.get(c, 0))} for c, v in per.iterrows()]
+            st.html(customers_table(rows_list, results["total_sales"], compact=False))
+            st.html(f'<div class="wx-tt"><small>Refunds this week: {results["refunds_count"]} '
+                    f'({esc(b.aed(abs(results["refunds_amount"])))}) · all weeks in view: '
+                    f'{results["refunds_all_weeks_count"]} ({esc(b.aed(abs(results["refunds_all_weeks_amount"])))})'
+                    f'</small></div>')
+        with right, tile("customer_trend"):
+            st.html(title_html("Active customers", "customers who bought each week"))
+            fig = go.Figure(go.Bar(x=[week_text(w) for w in metrics.index[-12:]], y=metrics["customers"].iloc[-12:],
+                                   marker=dict(color=[b.GREY_BAR] * (min(len(metrics), 12) - 1) + [b.TEAL]),
+                                   hovertemplate="Week of %{x}<br><b>%{y} customers</b><extra></extra>"))
+            fig.update_yaxes(showgrid=True, dtick=2)
+            fig.update_layout(height=300, bargap=0.35)
+            show(fig)
 
-    # --- Extra detail, tucked away ------------------------------------------------------
-    st.html('<div style="height:36px"></div>')
-    with st.expander("Look at one product, week by week"):
-        names = sorted(clean["product"].unique())
-        chosen = st.selectbox("Product", names, label_visibility="collapsed")
-        series = product_weeks.loc[chosen]
-        st.plotly_chart(trend_chart([w.strftime("%d %b") for w in series.index], list(series.values), height=260),
-                        config=CHART_CONFIG, theme=None, width="stretch")
-    with st.expander("See the cleaned sales data"):
-        st.dataframe(clean, hide_index=True, width="stretch")
+    # --- Data -----------------------------------------------------------------------------------------
+    with data_tab, tile("data"):
+        st.html(title_html("Cleaned sales rows", f"{len(rows):,} rows in this view, up to {week_range(week)}"))
+        st.dataframe(rows.sort_values("date", ascending=False), hide_index=True, width="stretch", height=560,
+                     column_config={"date": st.column_config.DateColumn("Date", format="D MMM YYYY"),
+                                    "amount": st.column_config.NumberColumn("Amount", format="AED %.2f"),
+                                    "unit_price": st.column_config.NumberColumn("Unit price", format="%.2f")})
+        st.download_button("Download as CSV", rows.to_csv(index=False).encode("utf-8"),
+                           file_name="weeklix_sales_view.csv", mime="text/csv")
 else:
-    st.html(f'<div class="wx-top"><span class="wx-brand">Weeklix</span></div>'
-            f'<div class="wx-verdict wx-serif">We couldn\'t load the sales data.</div>'
-            f'<div class="wx-note">{esc(load_error)}</div>')
+    with tile("error"):
+        st.html(f'<div class="wx-brand"><div class="wx-logo">W</div><div class="wx-brand-name">'
+                f'This week\'s report could not be prepared.</div></div>'
+                f'<p class="wx-muted">The sales sheet could not be read. Reply to your weekly email and we will fix it. '
+                f'<small>(Detail: {esc(load_error)})</small></p>')
 
-# --- Settings (for you, not the client) ----------------------------------------------
-with st.expander("Settings"):
-    st.text_input("Data source: a CSV / Excel file name in the app folder, or a public Google Sheet link",
-                  key="data_source")
+# --- Settings: for you, not the client. Open the dashboard with ?settings=1 to see it. --
+if st.query_params.get("settings") == "1":
+    with st.expander("Settings"):
+        st.text_input("Data source: a CSV / Excel file name in the app folder, or a public Google Sheet link",
+                      key="data_source")

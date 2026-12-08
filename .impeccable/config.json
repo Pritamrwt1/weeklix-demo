@@ -1,0 +1,63 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-08T15:13:01.627Z",
+        "reason": "Brand spec from user: email must use Arial/Helvetica (web fonts don't load in email clients)"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "screenshots/_before_email.html"
+        ],
+        "createdAt": "2026-12-08T15:13:15.386Z",
+        "reason": "Archived snapshot of an earlier email version, kept only to match its screenshot; fixed in the live email (weekly_report.html)"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "screenshots/_after_email.html"
+        ],
+        "createdAt": "2026-12-08T15:13:15.488Z",
+        "reason": "Archived snapshot of an earlier email version, kept only to match its screenshot; fixed in the live email (weekly_report.html)"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "screenshots/round2/_after_email.html"
+        ],
+        "createdAt": "2026-12-08T15:13:15.625Z",
+        "reason": "Archived snapshot of an earlier email version, kept only to match its screenshot; fixed in the live email (weekly_report.html)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "brand.py",
+          "dashboard.py",
+          "mockup_A.html",
+          "send_email.py",
+          "weekly_report.html"
+        ],
+        "createdAt": "2026-12-08T15:45:36.090Z",
+        "reason": "Pinned by the user's brief: The Monday Briefing, warm paper like the FT front page (salmon #FBEEE2)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "screenshots/round3/*.html"
+        ],
+        "createdAt": "2026-12-08T15:48:57.267Z",
+        "reason": "Same pinned Monday Briefing salmon paper as the shipped email (archived email snapshot and comparison page)"
+      }
+    ]
+  }
+}

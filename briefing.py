@@ -72,7 +72,7 @@ def value_of(item: dict, r: dict) -> dict:
                 "worth": round_to_hundred(stock[about]["usual_weekly_sales"]), "worth_label": "a week in lost sales"}
     if about in falling:
         p = falling[about]
-        return {"topic": "falling", "about": about, "heading": f"Find out why {about} is falling",
+        return {"topic": "falling", "about": about, "heading": f"Sales of {about} are falling: find out why",
                 "verb": f"find out why {short_name(about)} is falling",
                 "worth": round_to_hundred((p["previous_4_weeks"] - p["last_4_weeks"]) / 4),
                 "worth_label": "a week in lost sales"}
@@ -108,10 +108,39 @@ def action_plan(results: dict, summary: dict) -> dict:
     return {"actions": actions[:ACTIONS_SHOWN], "good_news": good_news}
 
 
+def plan_line(plan: dict) -> str:
+    """'Two to fix, one to grab. Ranked by what each is worth to you.' (matches the verdict's count)."""
+    fix = sum(1 for a in plan["actions"] if a["kind"] in ("problem", "risk"))
+    grab = len(plan["actions"]) - fix
+    words = {0: "nothing", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+    parts = ([f"{words.get(fix, fix)} to fix"] if fix else []) + ([f"{words.get(grab, grab)} to grab"] if grab else [])
+    if not parts:
+        return ""
+    text = ", ".join(parts)
+    return f"{text[0].upper()}{text[1:]}. Ranked by what each is worth to you."
+
+
+def last_week_context(results: dict):
+    """Why last week is not a fair comparison: 'a stock-out week', 'an unusual week', or None."""
+    if not results["last_week_was_unusual"]:
+        return None
+    if results["products_out_of_stock_last_week"] and (results["last_week_vs_its_normal_pct"] or 0) < 0:
+        return "a stock-out week"
+    return "an unusual week"
+
+
+def briefing_date(results: dict) -> str:
+    """The Monday after the week: '06 Dec 2026' -> 'Monday 7 December 2026'."""
+    from datetime import datetime, timedelta
+    day = datetime.strptime(results["week_end"], "%d %b %Y") + timedelta(days=1)
+    return f"{day:%A} {day.day} {day:%B %Y}"
+
+
 def actions_heading(count: int) -> str:
     if count == 0:
         return "Nothing urgent this week"
-    return f"{count} thing{'s' if count > 1 else ''} to do this week"
+    words = {1: "One thing", 2: "Two things", 3: "Three things", 4: "Four things", 5: "Five things"}
+    return f"{words.get(count, f'{count} things')} to do this week"
 
 
 # ---------------------------------------------------------------------------

@@ -214,10 +214,12 @@ def template_summary(r: dict) -> list:
             p["product"]))
     elif r["zero_sales_weeks_last_4_weeks"]:
         p = r["zero_sales_weeks_last_4_weeks"][0]
+        # Not in this week's stock-out list = it is selling again this week.
+        back = "" if any(x["product"] == p["product"] for x in r["possible_stockouts_this_week"])             else " and is selling again this week"
         insights.append(insight(
             "risk", f"{p['product']} ran out of stock",
-            f"No sales in the week of {short_date(p['week_with_no_sales'])}, though it normally sells "
-            f"about {p['average_weekly_units']} units ({aed(p['usual_weekly_sales'])}) a week.",
+            f"It ran out in the week of {short_date(p['week_with_no_sales'])}{back}. It normally sells "
+            f"about {p['average_weekly_units']} units a week.",  # its AED value is shown as "worth about"
             f"Keep at least {p['suggested_minimum_stock_units']} units in stock and reorder "
             f"as soon as you drop below that.", p["product"]))
 
@@ -232,7 +234,7 @@ def template_summary(r: dict) -> list:
             action = "Offer it to them on your next call."
         elif names:
             spent = [c["spent_last_4_weeks"] for c in p["offer_to"]["customers"]]
-            detail += (f" {join_names(names)} bought the least of it "
+            detail += (f" {join_names(names)} spent the least on it in those 4 weeks "
                        f"({aed(min(spent))} to {aed(max(spent))} each).")
             action = "Offer it to them on your next call."
         else:

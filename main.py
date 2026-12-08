@@ -5,6 +5,7 @@ Weeklix - run everything in one go.
     python main.py "my_sales.xlsx"                   (any CSV / Excel file)
     python main.py "https://docs.google.com/spreadsheets/d/..."   (a public Google Sheet)
     python main.py --send                            (also email the report via SMTP)
+    python main.py --test                            (email a test copy to your own inbox)
 
 Steps:
   1. read_data.py   -> read the raw sheet
@@ -29,7 +30,7 @@ load_dotenv()
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a != "--send"]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
     source = args[0] if args else os.getenv("DATA_SOURCE", "Weeklix sample sales.csv")
 
     print(f"1. Reading: {source}")
@@ -51,8 +52,9 @@ def main():
     print("5. Building the email...")
     email_html = build_email_html(results, summary)
     print(f"   Saved: {save_email(email_html)}  (open it in your browser to preview)")
-    if "--send" in sys.argv:
-        send_email(email_html, email_subject(results, summary), plain_text_version(results, summary))
+    if "--send" in sys.argv or "--test" in sys.argv:
+        send_email(email_html, email_subject(results, summary), plain_text_version(results, summary),
+                   test="--test" in sys.argv)
 
     print("\nDone! To see the dashboard, run:  python -m streamlit run dashboard.py")
 
